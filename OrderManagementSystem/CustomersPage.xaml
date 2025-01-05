@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="OrderManagementSystem.CustomersPage"
+             xmlns:viewmodel="clr-namespace:OrderManagementSystem.ViewModel"      
+             xmlns:model="clr-namespace:OrderManagementSystem.Model"
+             Title="CustomersPage">
+
+
+    <VerticalStackLayout>
+        <CollectionView ItemsSource="{Binding Customers}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <StackLayout>
+                        <Label Text="{Binding _name}"/>
+                        <Label Text="{Binding _lastName}"/>
+                        <Label Text="{Binding _mobile}"/>
+                        <Label Text="{Binding _city}"/>
+                        <Label Text="{Binding _address}"/>
+                        <Label Text="{Binding _email}"/>
+                        <Label Text="{Binding _description}"/>
+                    </StackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+
+
+    
+    <!--<Grid RowDefinitions="1, Auto, *"
+      ColumnDefinitions=".75*, .25*"
+      Padding="10" RowSpacing="10" ColumnSpacing="10">
+
+        <CollectionView Grid.Row="2" Grid.ColumnSpan="2"
+            ItemsSource="{Binding Customers}"  SelectionMode="None">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    
+
+                    <SwipeView>
+                       
+                        <Grid Padding="0,5">
+                            <Frame>
+                                <Label Grid.Row="1" Text="{Binding _name}" FontSize="14" HorizontalTextAlignment="Center"/>
+                            </Frame>
+                        </Grid>
+                    </SwipeView>
+                    
+                    
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>-->
+
+    <!--<StackLayout>
+
+        <CollectionView ItemsSource="{Binding Customers}">
+
+            <CollectionView.ItemsLayout>
+                <GridItemsLayout Orientation="Horizontal" Span="4"/>
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+
+                    <Grid Margin="6" >
+
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1*" />
+                            <ColumnDefinition Width="2*" />
+                        </Grid.ColumnDefinitions>
+
+                        --><!--<Image Source="{Binding ImageUrl}"
+                                   VerticalOptions="Start"
+                                   HorizontalOptions="Start"
+                                   Aspect="AspectFill"
+                                   WidthRequest="100"
+                                   Margin="8"
+                                   HeightRequest="150" />-->
+
+                        <!--<StackLayout WidthRequest="200" Margin="8" VerticalOptions="Start" Grid.Column="1" Orientation="Vertical">
+                                      
+                            <Label VerticalOptions="Center" Text="{Binding _name}  " FontAttributes="Bold" />
+                            <Label VerticalOptions="Center" Text="{Binding _lastName}" FontAttributes="Bold" />
+                            <Label VerticalOptions="Center" Text="{Binding _city}" FontAttributes="Bold" />
+                            <Label VerticalOptions="Center" Text="{Binding _address}" FontAttributes="Bold" />
+                            
+                        </StackLayout>--><!--
+
+                        
+
+                        <StackLayout WidthRequest="200" Margin="8" HorizontalOptions="Start" Grid.Column="1" Orientation="Horizontal" Spacing="5">
+                            <Label VerticalOptions="Center" Text="{Binding _name}" FontAttributes="Bold"/>
+                            <Label VerticalOptions="Center" Text="{Binding _lastName}" FontAttributes="Bold" />
+                            <Label VerticalOptions="Center" Text="{Binding _city}" FontAttributes="Bold"/>
+                            <Label VerticalOptions="Center" Text="{Binding _address}" FontAttributes="Bold" />
+                        </StackLayout>
+
+
+                    </Grid>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+
+    </StackLayout>-->
+
+  
+
+
+
+
+</ContentPage>
