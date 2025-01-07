@@ -24,11 +24,9 @@ namespace OrderManagementSystem
             // Register the generic LocalDbService
             builder.Services.AddSingleton(typeof(LocalDbService<>));
 
-            builder.Services.AddTransient<AddCustomerPage>();  
-            builder.Services.AddTransient<AddCustomerPageViewModel>();
-    
             builder.Services.AddTransient<CustomersPage>();
-            builder.Services.AddTransient<CustomersPageViewModel>();
+            builder.Services.AddTransient<AddCustomerPage>();  
+            builder.Services.AddTransient<CustomersViewModel>();
             
 
 #if DEBUG

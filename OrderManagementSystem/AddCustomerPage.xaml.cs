@@ -4,7 +4,7 @@ namespace OrderManagementSystem;
 
 public partial class AddCustomerPage : ContentPage
 {
-	public AddCustomerPage(AddCustomerPageViewModel viewBinding)
+	public AddCustomerPage(CustomersViewModel viewBinding)
 	{
 		InitializeComponent();
         BindingContext	 = viewBinding;

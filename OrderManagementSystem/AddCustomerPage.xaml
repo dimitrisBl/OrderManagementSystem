@@ -3,13 +3,13 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="OrderManagementSystem.AddCustomerPage"
              xmlns:viewmodel="clr-namespace:OrderManagementSystem.ViewModel"
-             x:DataType="viewmodel:AddCustomerPageViewModel"
+             x:DataType="viewmodel:CustomersViewModel"
              Title="AddCustomerPage">
 
 
 
     <FlexLayout Direction="Column">
-        <VerticalStackLayout Padding="10" FlexLayout.Basis="400" BackgroundColor="Beige">
+        <VerticalStackLayout  FlexLayout.Basis="450" BackgroundColor="Beige">
             <Entry x:Name="nameEntryField" Placeholder="Name" Text="{Binding Name}"/>
             <Entry x:Name="lastNameEntryField" Placeholder="LastName" Text="{Binding LastName}"/>
             <Entry x:Name="mobileEntryField" Placeholder="Mobile" Text="{Binding Mobile}" />

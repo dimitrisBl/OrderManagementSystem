@@ -36,6 +36,7 @@ public class Customer : IEntity
     public Customer()
     {
     }
+
     public Customer(string name, string lastName, string mobile, string city, string address, string floor, string addressRemarks, string email,string description)
     {
         Name = name; LastName = lastName; Mobile = mobile; City = city;

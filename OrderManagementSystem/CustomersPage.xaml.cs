@@ -6,8 +6,8 @@ namespace OrderManagementSystem;
 
 public partial class CustomersPage : ContentPage
 {
-    private readonly CustomersPageViewModel _viewModel;
-    public CustomersPage(CustomersPageViewModel viewModel)
+    private readonly CustomersViewModel _viewModel;
+    public CustomersPage(CustomersViewModel viewModel)
     {
         InitializeComponent();
         BindingContext = _viewModel = viewModel;

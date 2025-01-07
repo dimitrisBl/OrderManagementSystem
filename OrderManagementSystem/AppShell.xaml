@@ -7,25 +7,20 @@
     Shell.FlyoutBehavior="Flyout"
     Title="OrderManagementSystem">
 
-    <ShellContent
-        Title="Home"
-        Icon="dotnet_bot.png"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
-
-
-    <ShellContent
-        Title="Add Customer"
-        Icon="dotnet_bot.png"
-        ContentTemplate="{DataTemplate local:AddCustomerPage}"
-        Route="AddCustomerPage" />
-
+    <FlyoutItem>
+        
+        <ShellContent
+            Title="Home"
+            Icon="dotnet_bot.png"
+            ContentTemplate="{DataTemplate local:MainPage}"
+            Route="MainPage" />
 
     <ShellContent
-        Title="Customers"
-        Icon="dotnet_bot.png"
-        ContentTemplate="{DataTemplate local:CustomersPage}"
-        Route="CustomersPage" />
-
+            Title="Customers"
+            Icon="dotnet_bot.png"
+            ContentTemplate="{DataTemplate local:CustomersPage}"
+            Route="CustomersPage" />
+        
+    </FlyoutItem>
 
 </Shell>
