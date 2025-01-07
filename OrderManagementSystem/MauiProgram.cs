@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.Logging;
+using OrderManagementSystem.Model;
 using OrderManagementSystem.Service;
 using OrderManagementSystem.ViewModel;
 
@@ -20,14 +21,14 @@ namespace OrderManagementSystem
             builder.Services.AddSingleton<MainPage>();
             // TODO MainViewModel
 
-            // TODO: CustomerService class to LocalDBClass
-            builder.Services.AddSingleton<CustomersService>();
+            // Register the generic LocalDbService
+            builder.Services.AddSingleton(typeof(LocalDbService<>));
 
             builder.Services.AddTransient<AddCustomerPage>();  
             builder.Services.AddTransient<AddCustomerPageViewModel>();
     
             builder.Services.AddTransient<CustomersPage>();
-            builder.Services.AddSingleton<CustomersPageViewModel>();
+            builder.Services.AddTransient<CustomersPageViewModel>();
             
 
 #if DEBUG

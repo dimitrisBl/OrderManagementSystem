@@ -1,25 +1,45 @@
-﻿namespace OrderManagementSystem.Model;
+﻿using System.ComponentModel.DataAnnotations.Schema;
+using OrderManagementSystem.Interfaces;
+using SQLite;
+using ColumnAttribute = SQLite.ColumnAttribute;
+using TableAttribute = SQLite.TableAttribute;
 
-/// <summary>
-///  TODO SQLite Table Class (Entity Class)
-/// </summary>
-public class Customer
+namespace OrderManagementSystem.Model;
+
+[Table("CUSTOMERS")]
+public class Customer : IEntity
 {
-    // TODO WITH SQLite
-    //public int Id { get; set; }
-    public string _name { get; set; }
-    public string _lastName { get; set; }
-    public string _mobile { get; set; }
-    public string _city { get; set; }
-    public string _address { get; set; }
-    public string _email { get; set; }
-    public string _description { get; set; } // giati na exei perigrafh ston Customer ??
+    [PrimaryKey]
+    [AutoIncrement]
+    [Column("id")]
+    public int Id { get; set; }
+    [Column("NAME")]
+    public string Name { get; set; }
+    [Column("LASTNAME")]
+    public string LastName { get; set; }
+    [Column("MOBILE")]
+    public string Mobile { get; set; }
+    [Column("CITY")]
+    public string City { get; set; }
+    [Column("ADDRESS")]
+    public string Address { get; set; }
+    [Column("FLOOR")]
+    public string Floor { get; set; }
+    [Column("ADDRESS_REMARKS")]
+    public string AddressRemarks { get; set; }
+    [Column("EMAIL")]
+    public string Email { get; set; }
+    [Column("REMARKS")]
+    public string Remarks { get; set; }
 
-
-    public Customer(string name, string lastName, string mobile, string city, string address, string email,string description)
+    // Public parameterless constructor
+    public Customer()
     {
-        _name = name;  _lastName = lastName; _mobile = mobile; _city = city;
-        _address = address; _email = email; _description = description;
+    }
+    public Customer(string name, string lastName, string mobile, string city, string address, string floor, string addressRemarks, string email,string description)
+    {
+        Name = name; LastName = lastName; Mobile = mobile; City = city;
+        Address = address; Floor = floor;  AddressRemarks = addressRemarks; Email = email; Remarks = description;
     }
 
 

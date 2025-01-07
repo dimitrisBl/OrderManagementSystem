@@ -26,26 +26,32 @@ public partial class AddCustomerPageViewModel : ObservableObject
     private string _address;
 
     [ObservableProperty]
+    private string _floor;
+
+    [ObservableProperty]
+    private string _addressRemarks;
+
+    [ObservableProperty]
     private string _email;
 
     [ObservableProperty]
-    private string _description;
+    private string _remarks;
 
 
-    private CustomersService _service;
+    private LocalDbService<Customer> _service;
 
-    public AddCustomerPageViewModel(CustomersService service)
+    public AddCustomerPageViewModel(LocalDbService<Customer> service)
     {
         _service = service;
     }
 
     [RelayCommand]
-    public void AddCustomer() 
+    public async Task AddCustomer() 
     {
         Debug.Print("CustomersPage SaveButtonClicked executed...");
 
         // TODO input validation        
-        _service.AddCustomer(new Customer(_name, _lastName, _mobile, _city, _address, _email, _description));
+       await _service.AddItem(new Customer(Name, LastName, Mobile, City, Address, Floor, AddressRemarks, Email, Remarks));
 
     }
 

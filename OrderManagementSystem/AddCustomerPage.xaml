@@ -15,8 +15,10 @@
             <Entry x:Name="mobileEntryField" Placeholder="Mobile" Text="{Binding Mobile}" />
             <Entry x:Name="cityEntryField" Placeholder="City" Text="{Binding City}"/>
             <Entry x:Name="AddressEntryField" Placeholder="Address" Text="{Binding Address}"/>
+            <Entry x:Name="FloorEntryField" Placeholder="Floor" Text="{Binding Floor}"/>
+            <Entry x:Name="AddressRemarksEntryField" Placeholder="AddressRemarks" Text="{Binding AddressRemarks}"/>
             <Entry x:Name="emailEntryField" Placeholder="Email" Text="{Binding Email}"/>
-            <Entry x:Name="descriptionEntryField" Placeholder="Description" Text="{Binding Description}"/>
+            <Entry x:Name="remarksEntryField" Placeholder="Remarks" Text="{Binding Remarks}"/>
             <Button x:Name="saveButton" Text="Save" Command="{Binding AddCustomerCommand}" />
         </VerticalStackLayout>
     </FlexLayout>
