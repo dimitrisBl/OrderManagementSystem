@@ -18,4 +18,5 @@ public partial class CustomersPage : ContentPage
         base.OnAppearing();
         await _viewModel.LoadCustomersAsync();
     }
+
 }

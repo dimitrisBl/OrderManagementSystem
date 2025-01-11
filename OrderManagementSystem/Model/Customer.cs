@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
+﻿
 using OrderManagementSystem.Interfaces;
 using SQLite;
 using ColumnAttribute = SQLite.ColumnAttribute;
@@ -23,8 +23,6 @@ public class Customer : IEntity
     public string City { get; set; }
     [Column("ADDRESS")]
     public string Address { get; set; }
-    [Column("FLOOR")]
-    public string Floor { get; set; }
     [Column("ADDRESS_REMARKS")]
     public string AddressRemarks { get; set; }
     [Column("EMAIL")]
@@ -37,10 +35,10 @@ public class Customer : IEntity
     {
     }
 
-    public Customer(string name, string lastName, string mobile, string city, string address, string floor, string addressRemarks, string email,string description)
+    public Customer(string name, string lastName, string mobile, string city, string address, string addressRemarks, string email,string description)
     {
         Name = name; LastName = lastName; Mobile = mobile; City = city;
-        Address = address; Floor = floor;  AddressRemarks = addressRemarks; Email = email; Remarks = description;
+        Address = address; AddressRemarks = addressRemarks; Email = email; Remarks = description;
     }
 
 

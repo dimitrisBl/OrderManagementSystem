@@ -6,6 +6,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using OrderManagementSystem.Model;
 using OrderManagementSystem.Service;
+using OrderManagementSystem.Validation;
 
 namespace OrderManagementSystem.ViewModel;
 
@@ -13,42 +14,41 @@ public partial class CustomersViewModel : ObservableObject
 {
 
     [ObservableProperty]
-    private string _name;
+    private ValidatableObject<string> _name = new();
 
     [ObservableProperty]
-    private string _lastName;
+    private ValidatableObject<string> _lastName = new();
 
     [ObservableProperty]
-    private string _mobile;
+    private ValidatableObject<string> _mobile = new();
 
     [ObservableProperty]
-    private string _city;
+    private ValidatableObject<string> _city = new();
 
     [ObservableProperty]
-    private string _address;
+    private ValidatableObject<string> _address = new();
 
     [ObservableProperty]
-    private string _floor;
+    private ValidatableObject<string> _email = new();
+
+    [ObservableProperty]
+    private string _remarks;
 
     [ObservableProperty]
     private string _addressRemarks;
 
     [ObservableProperty]
-    private string _email;
-
-    [ObservableProperty]
-    private string _remarks;
-
-
-    private LocalDbService<Customer> _service;
-
-    [ObservableProperty]
     private ObservableCollection<Customer> customers;
 
-    public CustomersViewModel(LocalDbService<Customer> service)
+
+    private readonly LocalDbService<Customer> _service;
+
+
+    public CustomersViewModel(LocalDbService<Customer> service,CustomerValidationService validation)
     {
         _service = service;
-        LoadCustomersAsync();
+        //LoadCustomersAsync(); Bugg at ANDROID 15.0 API 35 (This function call is not needed)
+        validation.InitializeValidationRules(Name, LastName, Mobile, City, Address, Email);
     }
 
     public async Task LoadCustomersAsync()
@@ -60,9 +60,13 @@ public partial class CustomersViewModel : ObservableObject
     [RelayCommand]
     public async Task AddCustomer()
     {
-        Debug.Print("CustomersPage SaveButtonClicked executed...");
-        // TODO input validation        
-        await _service.AddItem(new Customer(_name, _lastName, _mobile, _city, _address, _floor, _addressRemarks, _email, _remarks));
+        if (!ValidateInputs()) return;
+
+        await _service.AddItem(new Customer(
+          Name.Value, LastName.Value, Mobile.Value, City.Value,
+          Address.Value, AddressRemarks, Email.Value, Remarks));
+
+
         await Shell.Current.GoToAsync(".."); // Go Back
     }
 
@@ -82,4 +86,11 @@ public partial class CustomersViewModel : ObservableObject
         Debug.Print("GoToAddCustomerPage Command executed...");
         await Shell.Current.GoToAsync(nameof(AddCustomerPage));
     }
+
+    private bool ValidateInputs()
+    {
+        return Name.Validate() & LastName.Validate() & Mobile.Validate() &
+               City.Validate() & Address.Validate() & Email.Validate();
+    }
+
 }
