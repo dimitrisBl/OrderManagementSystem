@@ -51,7 +51,7 @@ public partial class CustomersViewModel : ObservableObject
     private ObservableCollection<Customer> customers;
 
 
-    public CustomersViewModel(LocalDbService<Customer> service,CustomerValidationService validation)
+    public CustomersViewModel(LocalDbService<Customer> service, CustomerValidationService validation)
     {
         _service = service;
         //LoadCustomersAsync(); Bugg at ANDROID 15.0 API 35 (This function call is not needed)
@@ -69,19 +69,15 @@ public partial class CustomersViewModel : ObservableObject
     {
         if (!ValidateInputs()) return;
 
-    
-
         if (IsEditing)
         {
-            Debug.Print("Updating existing customer...");
-            SelectedCustomer.Name = Name;
-            SelectedCustomer.LastName = LastName;
-            SelectedCustomer.Mobile = Mobile;
-            SelectedCustomer.City = City;
-            SelectedCustomer.Address = Address;
-            SelectedCustomer.Floor = Floor;
+            SelectedCustomer.Name = Name.Value;
+            SelectedCustomer.LastName = LastName.Value;
+            SelectedCustomer.Mobile = Mobile.Value;
+            SelectedCustomer.City = City.Value;
+            SelectedCustomer.Address = Address.Value;
             SelectedCustomer.AddressRemarks = AddressRemarks;
-            SelectedCustomer.Email = Email;
+            SelectedCustomer.Email = Email.Value;
             SelectedCustomer.Remarks = Remarks;
 
             await _service.UpdateItem(SelectedCustomer); // Update database
@@ -92,7 +88,7 @@ public partial class CustomersViewModel : ObservableObject
                 Name.Value, LastName.Value, Mobile.Value, City.Value,
                 Address.Value, AddressRemarks, Email.Value, Remarks));
 
-           // Customers.Add(newCustomer);          // Update UI
+           // Customers.Add(newCustomer); // Update UI
         }
 
         await Shell.Current.GoToAsync(".."); // Navigate back
@@ -100,15 +96,15 @@ public partial class CustomersViewModel : ObservableObject
     }
 
 
-
     [RelayCommand]
     public async Task DeleteCustomer(Customer customer)
     {
         if (customer == null) return;
 
-       await _service.RemoveItem(customer); // Remove from database
+        await _service.RemoveItem(customer); // Remove from database
         Customers.Remove(customer); // Update UI
     }
+
 
     [RelayCommand]
     public async Task GoToAddCustomerPage(Customer customer)
@@ -131,20 +127,20 @@ public partial class CustomersViewModel : ObservableObject
     {
         if (SelectedCustomer != null)
         {
-            Name = SelectedCustomer.Name;
-            LastName = SelectedCustomer.LastName;
-            Mobile = SelectedCustomer.Mobile;
-            City = SelectedCustomer.City;
-            Address = SelectedCustomer.Address;
-            Floor = SelectedCustomer.Floor;
+            Name.Value = SelectedCustomer.Name;
+            LastName.Value = SelectedCustomer.LastName;
+            Mobile.Value = SelectedCustomer.Mobile;
+            City.Value = SelectedCustomer.City;
+            Address.Value = SelectedCustomer.Address;
             AddressRemarks = SelectedCustomer.AddressRemarks;
-            Email = SelectedCustomer.Email;
+            Email.Value = SelectedCustomer.Email;
             Remarks = SelectedCustomer.Remarks;
         }
         else
         {
             // Reset fields for new customer creation
-            Name = LastName = Mobile = City = Address = Floor = AddressRemarks = Email = Remarks = string.Empty;
+            Name.Value = LastName.Value = Mobile.Value = City.Value =
+            Address.Value = AddressRemarks = Email.Value = Remarks = string.Empty;
         }
     }
 
