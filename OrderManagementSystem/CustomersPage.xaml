@@ -13,33 +13,36 @@
             <CollectionView.ItemTemplate>
                 <DataTemplate>
                     <SwipeView>
+                        
                         <SwipeView.RightItems>
                             <SwipeItems>
-                                <SwipeItem Text="Delete"
-                           BackgroundColor="Red"
-                           Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodel:CustomersViewModel}}, Path=DeleteCustomerCommand}"
-                           CommandParameter="{Binding .}" />
+                                <SwipeItem Text="Delete" BackgroundColor="Red"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodel:CustomersViewModel}}, Path=DeleteCustomerCommand}" CommandParameter="{Binding .}" />
                             </SwipeItems>
                         </SwipeView.RightItems>
-                        <Frame Padding="15" Margin="10" CornerRadius="20" BackgroundColor="White" HasShadow="True">
-                            <Frame.GestureRecognizers>
-                                <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodel:CustomersViewModel}}, Path=GoToAddCustomerPageCommand}"
-                      CommandParameter="{Binding .}" />
+                        
+                        <Border Padding="15" Margin="10"  BackgroundColor="White" >
+                            
+                            <Border.GestureRecognizers>
+                                
+                                <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodel:CustomersViewModel}},
+                                    Path=GoToAddCustomerPageCommand}" CommandParameter="{Binding .}" />
 
-                            </Frame.GestureRecognizers>
+                            </Border.GestureRecognizers>
+                            
                             <HorizontalStackLayout Spacing="15" VerticalOptions="Center">
+                                
                                 <Image Source="user_icon.png" WidthRequest="40" HeightRequest="40" Aspect="AspectFit" />
+                                
                                 <VerticalStackLayout>
-                                    <Label Text="{Binding LastName}" 
-                           FontAttributes="Bold" 
-                           FontSize="18" 
-                           TextColor="Black" />
-                                    <Label Text="{Binding Name}" 
-                           FontSize="16" 
-                           TextColor="DarkGray" />
+                                    <Label Text="{Binding LastName}"  FontAttributes="Bold"  FontSize="18" TextColor="Black" />
+                                    <Label Text="{Binding Name}"  FontSize="16" TextColor="DarkGray" />
                                 </VerticalStackLayout>
+                                
                             </HorizontalStackLayout>
-                        </Frame>
+                            
+                        </Border>
+                        
                     </SwipeView>
                 </DataTemplate>
 

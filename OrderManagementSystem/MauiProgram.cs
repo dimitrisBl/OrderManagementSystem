@@ -1,5 +1,4 @@
 ﻿using Microsoft.Extensions.Logging;
-using OrderManagementSystem.Model;
 using OrderManagementSystem.Service;
 using OrderManagementSystem.ViewModel;
 

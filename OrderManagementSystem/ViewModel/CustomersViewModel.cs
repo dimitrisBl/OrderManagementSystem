@@ -1,20 +1,22 @@
 ﻿
 
 using System.Collections.ObjectModel;
-using System.Diagnostics;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using OrderManagementSystem.Model;
+
 using OrderManagementSystem.Service;
 using OrderManagementSystem.Validation;
 
 namespace OrderManagementSystem.ViewModel;
+
+
 [QueryProperty(nameof(Customer), "Customer")]
 public partial class CustomersViewModel : ObservableObject
 {
 
     [ObservableProperty]
-    private ValidatableObject<string> name = new();
+    private  ValidatableObject<string> name = new();
 
     [ObservableProperty]
     private ValidatableObject<string> lastName = new();
@@ -41,20 +43,19 @@ public partial class CustomersViewModel : ObservableObject
     private Customer selectedCustomer;
 
 
-    private readonly LocalDbService<Customer> _service;
-
     [ObservableProperty]
-    private bool isEditing; // Indicates if the page is in edit mode
-
+    private  bool  isEditing; // Indicates if the page is in edit mode
 
     [ObservableProperty]
     private ObservableCollection<Customer> customers;
 
 
+    private readonly LocalDbService<Customer> _service;
+
+
     public CustomersViewModel(LocalDbService<Customer> service, CustomerValidationService validation)
     {
         _service = service;
-        //LoadCustomersAsync(); Bugg at ANDROID 15.0 API 35 (This function call is not needed)
         validation.InitializeValidationRules(Name, LastName, Mobile, City, Address, Email);
     }
 
@@ -82,13 +83,11 @@ public partial class CustomersViewModel : ObservableObject
 
             await _service.UpdateItem(SelectedCustomer); // Update database
         }
-        else // Add New Customer
-        {
+        else
+        {    // Add New Customer
             await _service.AddItem(new Customer(
                 Name.Value, LastName.Value, Mobile.Value, City.Value,
                 Address.Value, AddressRemarks, Email.Value, Remarks));
-
-           // Customers.Add(newCustomer); // Update UI
         }
 
         await Shell.Current.GoToAsync(".."); // Navigate back
@@ -109,15 +108,11 @@ public partial class CustomersViewModel : ObservableObject
     [RelayCommand]
     public async Task GoToAddCustomerPage(Customer customer)
     {
-        Debug.Print("GoToAddCustomerPage Command executed...");
-
         SelectedCustomer = customer; // Store the selected customer
         ApplyCustomerData();         // Populate the viewmodel fields
 
         var navigationParameters = new Dictionary<string, object>
-    {
-        { "Customer", SelectedCustomer }
-    };
+        { { "Customer", SelectedCustomer } };
 
         await Shell.Current.GoToAsync(nameof(AddCustomerPage), navigationParameters);
     }
@@ -134,20 +129,13 @@ public partial class CustomersViewModel : ObservableObject
             Address.Value = SelectedCustomer.Address;
             AddressRemarks = SelectedCustomer.AddressRemarks;
             Email.Value = SelectedCustomer.Email;
-            Remarks = SelectedCustomer.Remarks;
-        }
-        else
-        {
-            // Reset fields for new customer creation
-            Name.Value = LastName.Value = Mobile.Value = City.Value =
-            Address.Value = AddressRemarks = Email.Value = Remarks = string.Empty;
+            Remarks = SelectedCustomer.Remarks;          
         }
     }
 
     private bool ValidateInputs()
     {
-        return Name.Validate() & LastName.Validate() & Mobile.Validate() &
-               City.Validate() & Address.Validate() & Email.Validate();
+        return Name.Validate() & LastName.Validate() & Mobile.Validate()
+               & City.Validate() & Address.Validate() & Email.Validate();
     }
-
 }

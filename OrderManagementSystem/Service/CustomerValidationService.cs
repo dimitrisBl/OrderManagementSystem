@@ -33,7 +33,7 @@ public class CustomerValidationService
         address.Validations.Add(new RegexRule(@"^[a-zA-ZΑ-Ωα-ω0-9\s,./-]+$", "Address must contain only letters, numbers, spaces, and allowed special characters (`, . / -`)."));
 
         // Email validations (optional)
-        email.Validations.Add(new RegexRule(@"^(|[^@\s]+@[^@\s]+\.[^@\s]+)$", "Invalid email format."));
+        email.Validations.Add(new OptionalEmailRule { ValidationMessage = "Invalid email format." });
     }
 
 }
