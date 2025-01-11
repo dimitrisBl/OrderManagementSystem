@@ -35,7 +35,6 @@ public class LocalDbService<T> : ILocalDbService where T : class, IEntity, new()
         {
 
         }
-
     }
 
     public async Task RemoveItem(T item)

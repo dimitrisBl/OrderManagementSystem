@@ -62,7 +62,7 @@
             </VerticalStackLayout>
 
             <!-- Save Button at the bottom -->
-            <Button Text="Save" Command="{Binding AddCustomerCommand}" 
+            <Button Text="Save" Command="{Binding SaveCustomerCommand}" 
                     BackgroundColor="RoyalBlue" TextColor="White"
                     VerticalOptions="End" HorizontalOptions="FillAndExpand" />
 
