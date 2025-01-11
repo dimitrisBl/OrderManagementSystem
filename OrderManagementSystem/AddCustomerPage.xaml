@@ -4,25 +4,19 @@
              x:Class="OrderManagementSystem.AddCustomerPage"
              xmlns:viewmodel="clr-namespace:OrderManagementSystem.ViewModel"
              x:DataType="viewmodel:CustomersViewModel"
-             Title="AddCustomerPage">
+             Title="Add Customer">
 
+    <VerticalStackLayout Padding="10">
+        <Entry Placeholder="Name" Text="{Binding Name}" />
+        <Entry Placeholder="Last Name" Text="{Binding LastName}" />
+        <Entry Placeholder="Mobile" Text="{Binding Mobile}" />
+        <Entry Placeholder="City" Text="{Binding City}" />
+        <Entry Placeholder="Address" Text="{Binding Address}" />
+        <Entry Placeholder="Floor" Text="{Binding Floor}" />
+        <Entry Placeholder="Address Remarks" Text="{Binding AddressRemarks}" />
+        <Entry Placeholder="Email" Text="{Binding Email}" />
+        <Entry Placeholder="Remarks" Text="{Binding Remarks}" />
+        <Button Text="Save" Command="{Binding SaveCustomerCommand}" />
+    </VerticalStackLayout>
 
-
-    <FlexLayout Direction="Column">
-        <VerticalStackLayout  FlexLayout.Basis="450" BackgroundColor="Beige">
-            <Entry x:Name="nameEntryField" Placeholder="Name" Text="{Binding Name}"/>
-            <Entry x:Name="lastNameEntryField" Placeholder="LastName" Text="{Binding LastName}"/>
-            <Entry x:Name="mobileEntryField" Placeholder="Mobile" Text="{Binding Mobile}" />
-            <Entry x:Name="cityEntryField" Placeholder="City" Text="{Binding City}"/>
-            <Entry x:Name="AddressEntryField" Placeholder="Address" Text="{Binding Address}"/>
-            <Entry x:Name="FloorEntryField" Placeholder="Floor" Text="{Binding Floor}"/>
-            <Entry x:Name="AddressRemarksEntryField" Placeholder="AddressRemarks" Text="{Binding AddressRemarks}"/>
-            <Entry x:Name="emailEntryField" Placeholder="Email" Text="{Binding Email}"/>
-            <Entry x:Name="remarksEntryField" Placeholder="Remarks" Text="{Binding Remarks}"/>
-            <Button x:Name="saveButton" Text="Save" Command="{Binding AddCustomerCommand}" />
-        </VerticalStackLayout>
-    </FlexLayout>
-
-
-    
 </ContentPage>

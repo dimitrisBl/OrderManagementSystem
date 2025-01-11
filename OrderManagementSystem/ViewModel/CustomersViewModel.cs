@@ -8,39 +8,46 @@ using OrderManagementSystem.Model;
 using OrderManagementSystem.Service;
 
 namespace OrderManagementSystem.ViewModel;
-
+[QueryProperty(nameof(Customer), "Customer")]
 public partial class CustomersViewModel : ObservableObject
 {
 
     [ObservableProperty]
-    private string _name;
+    private string name;
 
     [ObservableProperty]
-    private string _lastName;
+    private string lastName;
 
     [ObservableProperty]
-    private string _mobile;
+    private string mobile;
 
     [ObservableProperty]
-    private string _city;
+    private string city;
 
     [ObservableProperty]
-    private string _address;
+    private string address;
 
     [ObservableProperty]
-    private string _floor;
+    private string floor;
 
     [ObservableProperty]
-    private string _addressRemarks;
+    private string addressRemarks;
 
     [ObservableProperty]
-    private string _email;
+    private string email;
 
     [ObservableProperty]
-    private string _remarks;
+    private string remarks;
+
+    [ObservableProperty]
+    private Customer selectedCustomer;
 
 
     private LocalDbService<Customer> _service;
+
+    [ObservableProperty]
+    private bool isEditing; // Indicates if the page is in edit mode
+
 
     [ObservableProperty]
     private ObservableCollection<Customer> customers;
@@ -58,16 +65,43 @@ public partial class CustomersViewModel : ObservableObject
     }
 
     [RelayCommand]
-    public async Task AddCustomer()
+    public async Task SaveCustomer()
     {
-        Debug.Print("CustomersPage SaveButtonClicked executed...");
-        // TODO input validation        
-        await _service.AddItem(new Customer(_name, _lastName, _mobile, _city, _address, _floor, _addressRemarks, _email, _remarks));
-        await Shell.Current.GoToAsync(".."); // Go Back
+        if (IsEditing)
+        {
+            Debug.Print("Updating existing customer...");
+            SelectedCustomer.Name = Name;
+            SelectedCustomer.LastName = LastName;
+            SelectedCustomer.Mobile = Mobile;
+            SelectedCustomer.City = City;
+            SelectedCustomer.Address = Address;
+            SelectedCustomer.Floor = Floor;
+            SelectedCustomer.AddressRemarks = AddressRemarks;
+            SelectedCustomer.Email = Email;
+            SelectedCustomer.Remarks = Remarks;
+
+            await _service.UpdateItem(SelectedCustomer); // Update database
+        }
+        else
+        {
+            Debug.Print("Adding new customer...");
+            var newCustomer = new Customer(Name, LastName, Mobile, City, Address, Floor, AddressRemarks, Email, Remarks);
+            await _service.AddItem(newCustomer); // Add to database
+            Customers.Add(newCustomer);          // Update UI
+        }
+
+        await Shell.Current.GoToAsync(".."); // Navigate back
     }
+    //public async Task AddCustomer()
+    //{
+    //    Debug.Print("CustomersPage SaveButtonClicked executed...");
+    //    // TODO input validation        
+    //    await _service.AddItem(new Customer(name, lastName, mobile, city, address, floor, addressRemarks, email, remarks));
+    //    await Shell.Current.GoToAsync(".."); // Go Back
+    //}
 
     [RelayCommand]
-    public async Task DeleteCustomerAsync(Customer customer)
+    public async Task DeleteCustomer(Customer customer)
     {
         if (customer == null) return;
 
@@ -75,11 +109,41 @@ public partial class CustomersViewModel : ObservableObject
         Customers.Remove(customer); // Update UI
     }
 
-
     [RelayCommand]
-    async Task GoToAddCustomerPage()
+    public async Task GoToAddCustomerPage(Customer customer)
     {
         Debug.Print("GoToAddCustomerPage Command executed...");
-        await Shell.Current.GoToAsync(nameof(AddCustomerPage));
+
+        SelectedCustomer = customer; // Store the selected customer
+        ApplyCustomerData();         // Populate the viewmodel fields
+
+        var navigationParameters = new Dictionary<string, object>
+    {
+        { "Customer", SelectedCustomer }
+    };
+
+        await Shell.Current.GoToAsync(nameof(AddCustomerPage), navigationParameters);
+    }
+
+
+    public void ApplyCustomerData()
+    {
+        if (SelectedCustomer != null)
+        {
+            Name = SelectedCustomer.Name;
+            LastName = SelectedCustomer.LastName;
+            Mobile = SelectedCustomer.Mobile;
+            City = SelectedCustomer.City;
+            Address = SelectedCustomer.Address;
+            Floor = SelectedCustomer.Floor;
+            AddressRemarks = SelectedCustomer.AddressRemarks;
+            Email = SelectedCustomer.Email;
+            Remarks = SelectedCustomer.Remarks;
+        }
+        else
+        {
+            // Reset fields for new customer creation
+            Name = LastName = Mobile = City = Address = Floor = AddressRemarks = Email = Remarks = string.Empty;
+        }
     }
 }
