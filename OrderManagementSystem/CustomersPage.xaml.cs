@@ -1,5 +1,3 @@
-using CommunityToolkit.Mvvm.Input;
-using OrderManagementSystem.Model;
 using OrderManagementSystem.ViewModel;
 
 namespace OrderManagementSystem;
@@ -7,6 +5,7 @@ namespace OrderManagementSystem;
 public partial class CustomersPage : ContentPage
 {
     private readonly CustomersViewModel _viewModel;
+
     public CustomersPage(CustomersViewModel viewModel)
     {
         InitializeComponent();
@@ -18,5 +17,7 @@ public partial class CustomersPage : ContentPage
         base.OnAppearing();
         await _viewModel.LoadCustomersAsync();
     }
+
+
 
 }

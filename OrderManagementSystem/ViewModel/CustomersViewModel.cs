@@ -1,6 +1,4 @@
-﻿
-
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using OrderManagementSystem.Model;
@@ -15,55 +13,41 @@ namespace OrderManagementSystem.ViewModel;
 public partial class CustomersViewModel : ObservableObject
 {
 
-    [ObservableProperty]
     private  ValidatableObject<string> name = new();
-
-    [ObservableProperty]
     private ValidatableObject<string> lastName = new();
-
-    [ObservableProperty]
     private ValidatableObject<string> mobile = new();
-
-    [ObservableProperty]
     private ValidatableObject<string> city = new();
-
-    [ObservableProperty]
     private ValidatableObject<string> address = new();
-
-    [ObservableProperty]
     private ValidatableObject<string> email = new();
+    private string remarks = string.Empty;
+    private string addressRemarks = string.Empty;
 
-    [ObservableProperty]
-    private string remarks;
 
-    [ObservableProperty]
-    private string addressRemarks;
-
-    [ObservableProperty]
+    private bool isEditing; // Indicates if the page is in edit mode
     private Customer selectedCustomer;
 
+    private readonly LocalDbService<Customer> dbservice;
+    private ObservableCollection<Customer> customers = new();
+    
 
-    [ObservableProperty]
-    private  bool  isEditing; // Indicates if the page is in edit mode
-
-    [ObservableProperty]
-    private ObservableCollection<Customer> customers;
-
-
-    private readonly LocalDbService<Customer> _service;
-
+    /// <summary>
+    /// The default constructor is used to set this 
+    /// class as the BindingContext in ContentPages
+    /// </summary>
+    public CustomersViewModel() {} 
 
     public CustomersViewModel(LocalDbService<Customer> service, CustomerValidationService validation)
     {
-        _service = service;
+        dbservice = service;
         validation.InitializeValidationRules(Name, LastName, Mobile, City, Address, Email);
     }
 
     public async Task LoadCustomersAsync()
     {
-        var customerList = await _service.GetAll(); // Await the asynchronous operation
-        Customers = new ObservableCollection<Customer>(customerList); // Convert to ObservableCollection
+        var customerList = await dbservice.GetAll(); // Await the asynchronous operation
+        Customers = new ObservableCollection<Customer>(customerList); // Convert to ObservableCollection      
     }
+
 
     [RelayCommand]
     public async Task SaveCustomer()
@@ -81,15 +65,15 @@ public partial class CustomersViewModel : ObservableObject
             SelectedCustomer.Email = Email.Value;
             SelectedCustomer.Remarks = Remarks;
 
-            await _service.UpdateItem(SelectedCustomer); // Update database
+            await dbservice.UpdateItem(SelectedCustomer); // Update database
         }
         else
         {    // Add New Customer
-            await _service.AddItem(new Customer(
+            await dbservice.AddItem(new Customer(
                 Name.Value, LastName.Value, Mobile.Value, City.Value,
                 Address.Value, AddressRemarks, Email.Value, Remarks));
         }
-
+        
         await Shell.Current.GoToAsync(".."); // Navigate back
 
     }
@@ -99,9 +83,10 @@ public partial class CustomersViewModel : ObservableObject
     public async Task DeleteCustomer(Customer customer)
     {
         if (customer == null) return;
-
-        await _service.RemoveItem(customer); // Remove from database
+    
+        await dbservice.RemoveItem(customer); // Remove from database
         Customers.Remove(customer); // Update UI
+
     }
 
 
@@ -138,4 +123,41 @@ public partial class CustomersViewModel : ObservableObject
         return Name.Validate() & LastName.Validate() & Mobile.Validate()
                & City.Validate() & Address.Validate() & Email.Validate();
     }
+
+    #region "Public Properties"
+    public ValidatableObject<string> Name
+    { get => name; set => SetProperty(ref name, value); }
+
+    public ValidatableObject<string> LastName
+    { get => lastName; set => SetProperty(ref lastName, value); }
+
+    public ValidatableObject<string> Mobile
+    { get => mobile; set => SetProperty(ref mobile, value); }
+
+    public ValidatableObject<string> City
+    { get => city; set => SetProperty(ref city, value); }
+
+    public ValidatableObject<string> Address
+    { get => address; set => SetProperty(ref address, value); }
+
+    public ValidatableObject<string> Email
+    { get => email; set => SetProperty(ref email, value); }
+
+    public String Remarks
+    { get => remarks; set => SetProperty(ref remarks, value); }
+
+    public String AddressRemarks
+    { get => addressRemarks; set => SetProperty(ref addressRemarks, value); }
+
+    public Customer SelectedCustomer
+    { get => selectedCustomer; set => SetProperty(ref selectedCustomer, value); }
+
+    public bool IsEditing
+    { get => isEditing; set => SetProperty(ref isEditing, value); }
+
+    public ObservableCollection<Customer> Customers
+    { get => customers; set => SetProperty(ref customers, value); }
+    #endregion
+
+
 }

@@ -1,15 +1,10 @@
-﻿using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using OrderManagementSystem.Interfaces;
-using OrderManagementSystem.Model;
+﻿using OrderManagementSystem.Interfaces;
 using SQLite;
 
 
 namespace OrderManagementSystem.Service;
 
-/// <summary>
-///  Mock Class TODO LOCAL DB SERVICE CLASS
-/// </summary>
+
 public class LocalDbService<T> : ILocalDbService where T : class, IEntity, new()
 {
     private const string DB_NAME = "order_management_app_local_db.db3";
@@ -19,7 +14,8 @@ public class LocalDbService<T> : ILocalDbService where T : class, IEntity, new()
     {
         var dbPath = Path.Combine(FileSystem.AppDataDirectory, DB_NAME);
         _connection = new SQLiteAsyncConnection(dbPath);
-        _ = _connection.CreateTableAsync<T>().ConfigureAwait(false); // Ensure table is created
+        _connection.CreateTableAsync<T>().ConfigureAwait(false);
+        //_ = _connection.CreateTableAsync<T>().ConfigureAwait(false); // Ensure table is created
     }
     public async Task<List<T>> GetAll()
     {
@@ -33,7 +29,6 @@ public class LocalDbService<T> : ILocalDbService where T : class, IEntity, new()
             await _connection.InsertAsync(item);
         }catch(Exception ex)
         {
-
         }
     }
 

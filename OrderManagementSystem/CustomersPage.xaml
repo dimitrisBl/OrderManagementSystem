@@ -5,13 +5,18 @@
              xmlns:viewmodel="clr-namespace:OrderManagementSystem.ViewModel"
              Title="CustomersPage">
 
+     <!--BindingContext definition--> 
+    <ContentPage.BindingContext>
+        <viewmodel:CustomersViewModel />
+    </ContentPage.BindingContext>
+
     <VerticalStackLayout Padding="10" BackgroundColor="LightGray">
         <CollectionView ItemsSource="{Binding Customers}" SelectionMode="None">
             <CollectionView.ItemsLayout>
                 <LinearItemsLayout Orientation="Vertical" />
             </CollectionView.ItemsLayout>
             <CollectionView.ItemTemplate>
-                <DataTemplate>
+                <DataTemplate>  
                     <SwipeView>
                         
                         <SwipeView.RightItems>
