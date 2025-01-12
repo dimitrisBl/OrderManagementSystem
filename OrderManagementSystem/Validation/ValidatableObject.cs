@@ -2,6 +2,7 @@
 using OrderManagementSystem.Interfaces;
 using CommunityToolkit.Mvvm.ComponentModel;
 using System.Collections.ObjectModel;
+using System.ComponentModel.DataAnnotations;
 
 
 namespace OrderManagementSystem.Validation;
@@ -10,6 +11,8 @@ public class ValidatableObject<T> : ObservableObject
 {
     private T _value;
     private bool _isValid;
+
+    [Required]
     private string _errorMessage;
 
     public ObservableCollection<IValidationRule<T>> Validations { get; } = new();

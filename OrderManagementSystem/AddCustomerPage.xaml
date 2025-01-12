@@ -3,6 +3,9 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="OrderManagementSystem.AddCustomerPage"
              xmlns:local="clr-namespace:OrderManagementSystem"
+             xmlns:viewmodel="clr-namespace:OrderManagementSystem.ViewModel"  
+             xmlns:validation="clr-namespace:OrderManagementSystem.Validation"
+             x:DataType="viewmodel:CustomersViewModel"
              BackgroundColor="White"
              Title="AddCustomerPage">
 
