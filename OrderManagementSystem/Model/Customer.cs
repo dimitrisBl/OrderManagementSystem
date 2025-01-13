@@ -1,5 +1,6 @@
 ﻿
 using OrderManagementSystem.Interfaces;
+using OrderManagementSystem.ViewModel;
 using SQLite;
 using ColumnAttribute = SQLite.ColumnAttribute;
 using TableAttribute = SQLite.TableAttribute;
@@ -37,7 +38,11 @@ public class Customer : IEntity
 
     [Column("REMARKS")]
     public string Remarks { get; set; }
-    
+
+
+    // Add this property for proxying commands
+    public CustomersViewModel ParentViewModel { get; set; }
+
     // Public parameterless constructor
     public Customer()
     {

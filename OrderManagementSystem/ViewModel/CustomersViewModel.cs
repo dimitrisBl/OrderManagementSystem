@@ -45,6 +45,11 @@ public partial class CustomersViewModel : ObservableObject
     public async Task LoadCustomersAsync()
     {
         var customerList = await dbservice.GetAll(); // Await the asynchronous operation
+        customerList.Select(customer =>
+        {
+            customer.ParentViewModel = this; // Set the reference to the view model
+            return customer;
+        });
         Customers = new ObservableCollection<Customer>(customerList); // Convert to ObservableCollection      
     }
 
