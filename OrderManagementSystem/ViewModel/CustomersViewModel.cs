@@ -29,28 +29,33 @@ public partial class CustomersViewModel : ObservableObject
     private readonly LocalDbService<Customer> dbservice;
     private ObservableCollection<Customer> customers = new();
     
-
-    /// <summary>
-    /// The default constructor is used to set this 
-    /// class as the BindingContext in ContentPages
-    /// </summary>
-    public CustomersViewModel() {} 
-
     public CustomersViewModel(LocalDbService<Customer> service, CustomerValidationService validation)
     {
         dbservice = service;
         validation.InitializeValidationRules(Name, LastName, Mobile, City, Address, Email);
     }
 
+    //public async Task LoadCustomersAsync()
+    //{
+    //    //Task.Run(Customers = new ObservableCollection(await dbservice.GetAll()));
+
+    //    //Task.Run(customerList = await dbservice.GetAll());
+
+    //    var customerList = await dbservice.GetAll(); // Await the asynchronous operation
+    //    customerList.Select(customer =>
+    //    {
+    //        customer.ParentViewModel = this; // Set the reference to the view model
+    //        return customer;
+    //    });
+    //    Customers = new ObservableCollection<Customer>(customerList); // Convert to ObservableCollection      
+    //}
+
     public async Task LoadCustomersAsync()
     {
-        var customerList = await dbservice.GetAll(); // Await the asynchronous operation
-        customerList.Select(customer =>
-        {
-            customer.ParentViewModel = this; // Set the reference to the view model
-            return customer;
-        });
-        Customers = new ObservableCollection<Customer>(customerList); // Convert to ObservableCollection      
+        // Await the asynchronous operation
+        List<Customer> customerList = await Task.Run(() => dbservice.GetAll());
+        // Convert to ObservableCollection    
+        Customers = new ObservableCollection<Customer>(customerList);   
     }
 
 
@@ -91,7 +96,6 @@ public partial class CustomersViewModel : ObservableObject
     
         await dbservice.RemoveItem(customer); // Remove from database
         Customers.Remove(customer); // Update UI
-
     }
 
 
@@ -128,6 +132,7 @@ public partial class CustomersViewModel : ObservableObject
         return Name.Validate() & LastName.Validate() & Mobile.Validate()
                & City.Validate() & Address.Validate() & Email.Validate();
     }
+
 
     #region "Public Properties"
     public ValidatableObject<string> Name

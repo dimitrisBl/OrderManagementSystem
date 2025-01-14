@@ -40,9 +40,6 @@ public class Customer : IEntity
     public string Remarks { get; set; }
 
 
-    // Add this property for proxying commands
-    public CustomersViewModel ParentViewModel { get; set; }
-
     // Public parameterless constructor
     public Customer()
     {

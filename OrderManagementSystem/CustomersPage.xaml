@@ -2,43 +2,40 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="OrderManagementSystem.CustomersPage"
-             xmlns:viewmodel="clr-namespace:OrderManagementSystem.ViewModel"
-             xmlns:model="clr-namespace:OrderManagementSystem.Model"
-             Title="CustomersPage"
-             x:DataType="viewmodel:CustomersViewModel">
-    <!-- Specify the DataType for the ContentPage -->
+             xmlns:viewModel="clr-namespace:OrderManagementSystem.ViewModel"
+             xmlns:model="clr-namespace:OrderManagementSystem.Model" 
+             Title="CustomersPage" >
 
     <VerticalStackLayout Padding="10" BackgroundColor="LightGray">
-        <CollectionView ItemsSource="{Binding Customers}" SelectionMode="None">
+        <CollectionView x:Name="collectionView" ItemsSource="{Binding Customers}" SelectionMode="None">
             <CollectionView.ItemsLayout>
                 <LinearItemsLayout Orientation="Vertical" />
             </CollectionView.ItemsLayout>
             <CollectionView.ItemTemplate>
-                <DataTemplate x:DataType="model:Customer">
-                    <!-- Specify the DataType for the DataTemplate -->
+
+                <DataTemplate >
+                  
                     <SwipeView>
 
                         <SwipeView.RightItems>
                             <SwipeItems>
-                                <SwipeItem Text="Delete" BackgroundColor="Red"
-    Command="{Binding ParentViewModel.DeleteCustomerCommand}" 
-    CommandParameter="{Binding .}" />
-
+                                <SwipeItem Text="Delete" BackgroundColor="Red" Command="{Binding Source={RelativeSource   
+                                    AncestorType={x:Type viewModel:CustomersViewModel}}, Path=DeleteCustomerCommand}" CommandParameter="{Binding .}" />
                             </SwipeItems>
                         </SwipeView.RightItems>
 
                         <Border Padding="15" Margin="10" BackgroundColor="White">
 
-                            <Border.GestureRecognizers>
-                                <TapGestureRecognizer     Command="{Binding ParentViewModel.GoToAddCustomerPageCommand}"  
-                                    CommandParameter="{Binding .}" />
+                            <Border.GestureRecognizers >
+                                <TapGestureRecognizer Command="{Binding Source={RelativeSource 
+                                    AncestorType={x:Type viewModel:CustomersViewModel}},Path=GoToAddCustomerPageCommand}" CommandParameter="{Binding .}" />
                             </Border.GestureRecognizers>
 
                             <HorizontalStackLayout Spacing="15" VerticalOptions="Center">
 
                                 <Image Source="user_icon.png" WidthRequest="40" HeightRequest="40" Aspect="AspectFit" />
 
-                                <VerticalStackLayout>
+                                <VerticalStackLayout x:DataType="model:Customer">
                                     <Label Text="{Binding LastName}" FontAttributes="Bold" FontSize="18" TextColor="Black" />
                                     <Label Text="{Binding Name}" FontSize="16" TextColor="DarkGray" />
                                 </VerticalStackLayout>
@@ -49,6 +46,7 @@
 
                     </SwipeView>
                 </DataTemplate>
+                
             </CollectionView.ItemTemplate>
         </CollectionView>
 

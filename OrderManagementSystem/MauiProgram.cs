@@ -17,17 +17,10 @@ namespace OrderManagementSystem
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
 
-            builder.Services.AddSingleton<MainPage>();
-            // TODO MainViewModel
 
-            // Register the generic LocalDbService
-            builder.Services.AddSingleton(typeof(LocalDbService<>));
-            builder.Services.AddSingleton<CustomerValidationService>();
-
-            builder.Services.AddTransient<CustomersPage>();
-            builder.Services.AddTransient<AddCustomerPage>();  
-            builder.Services.AddTransient<CustomersViewModel>();
-            
+            RegisterViews(builder);
+            RegisterViewModels(builder);
+            RegisterServices(builder);
 
 #if DEBUG
             builder.Logging.AddDebug();
@@ -35,5 +28,29 @@ namespace OrderManagementSystem
 
             return builder.Build();
         }
+
+
+        private static MauiAppBuilder RegisterViews(this MauiAppBuilder mauiAppBuilder)
+        {
+            mauiAppBuilder.Services.AddSingleton<MainPage>();
+            mauiAppBuilder.Services.AddTransient<CustomersPage>();
+            mauiAppBuilder.Services.AddTransient<AddCustomerPage>();
+            return mauiAppBuilder;
+        }
+
+        private static MauiAppBuilder RegisterViewModels(this MauiAppBuilder mauiAppBuilder)
+        {
+            mauiAppBuilder.Services.AddTransient<CustomersViewModel>();
+            return mauiAppBuilder;
+        }
+
+        private static MauiAppBuilder RegisterServices(this MauiAppBuilder mauiAppBuilder)
+        {
+            mauiAppBuilder.Services.AddSingleton(typeof(LocalDbService<>));
+            mauiAppBuilder.Services.AddSingleton<CustomerValidationService>();
+            return mauiAppBuilder;
+        }
+
+
     }
 }

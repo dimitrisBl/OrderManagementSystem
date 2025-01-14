@@ -13,7 +13,7 @@ public class ValidatableObject<T> : ObservableObject
     private bool _isValid;
 
     [Required]
-    private string _errorMessage;
+    private string _errorMessage = string.Empty;
 
     public ObservableCollection<IValidationRule<T>> Validations { get; } = new();
 
