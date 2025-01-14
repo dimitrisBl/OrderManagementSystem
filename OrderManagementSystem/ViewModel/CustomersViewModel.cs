@@ -35,21 +35,6 @@ public partial class CustomersViewModel : ObservableObject
         validation.InitializeValidationRules(Name, LastName, Mobile, City, Address, Email);
     }
 
-    //public async Task LoadCustomersAsync()
-    //{
-    //    //Task.Run(Customers = new ObservableCollection(await dbservice.GetAll()));
-
-    //    //Task.Run(customerList = await dbservice.GetAll());
-
-    //    var customerList = await dbservice.GetAll(); // Await the asynchronous operation
-    //    customerList.Select(customer =>
-    //    {
-    //        customer.ParentViewModel = this; // Set the reference to the view model
-    //        return customer;
-    //    });
-    //    Customers = new ObservableCollection<Customer>(customerList); // Convert to ObservableCollection      
-    //}
-
     public async Task LoadCustomersAsync()
     {
         // Await the asynchronous operation
