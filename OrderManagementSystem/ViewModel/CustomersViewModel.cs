@@ -34,15 +34,12 @@ public partial class CustomersViewModel : ObservableObject
         dbservice = service;
         validation.InitializeValidationRules(Name, LastName, Mobile, City, Address, Email);
     }
-
     public async Task LoadCustomersAsync()
     {
-        // Await the asynchronous operation
-        List<Customer> customerList = await Task.Run(() => dbservice.GetAll());
-        // Convert to ObservableCollection    
-        Customers = new ObservableCollection<Customer>(customerList);   
+        await dbservice.InitializeDatabaseAsync(); // Ensure database table exists
+        var customerList = await dbservice.GetAll(); // Fetch from DB
+        Customers = new ObservableCollection<Customer>(customerList); // Populate ObservableCollection
     }
-
 
     [RelayCommand]
     public async Task SaveCustomer()

@@ -17,7 +17,19 @@ public class LocalDbService<T> : ILocalDbService where T : class, IEntity, new()
         _connection = new SQLiteAsyncConnection(dbPath);
         // _connection.CreateTableAsync<T>().ConfigureAwait(false);
         // _ = _connection.CreateTableAsync<T>().ConfigureAwait(false); // Ensure table is created
-        _connection.CreateTableAsync<T>();
+       // _connection.CreateTableAsync<T>();
+    }
+    // Ensures the database table exists
+    public async Task InitializeDatabaseAsync()
+    {
+        try
+        {
+            await _connection.CreateTableAsync<T>();
+        }
+        catch (Exception ex)
+        {
+            Debug.Print($"Error initializing database: {ex.Message}");
+        }
     }
     public async Task<List<T>> GetAll()
     {
@@ -37,11 +49,25 @@ public class LocalDbService<T> : ILocalDbService where T : class, IEntity, new()
 
     public async Task RemoveItem(T item)
     {
-        await _connection.DeleteAsync(item);
+        try
+        {
+            await _connection.DeleteAsync(item);
+        }
+        catch (Exception ex)
+        {
+            Debug.Print($"Error removing item: {ex.Message}");
+        }
     }
     public async Task UpdateItem(T item)
     {
-        await _connection.UpdateAsync(item);
+        try
+        {
+            await _connection.UpdateAsync(item);
+        }
+        catch (Exception ex)
+        {
+            Debug.Print($"Error updating item: {ex.Message}");
+        }
     }
     public async Task<List<T>> GetFiltered(string whereStatement)
     {

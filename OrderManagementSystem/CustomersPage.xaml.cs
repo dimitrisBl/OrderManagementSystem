@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using OrderManagementSystem.ViewModel;
 
 namespace OrderManagementSystem;
@@ -15,8 +16,16 @@ public partial class CustomersPage : ContentPage
     protected override async void OnAppearing()
     {
         base.OnAppearing();
-        await _viewModel.LoadCustomersAsync();
+        try
+        {
+            await _viewModel.LoadCustomersAsync();
+        }
+        catch (Exception ex)
+        {
+            Debug.Print($"Error loading customers: {ex.Message}");
+        }
     }
+
 
 
 
