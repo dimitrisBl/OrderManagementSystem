@@ -1,4 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
+using OrderManagementSystem.Service;
+using OrderManagementSystem.ViewModel;
 
 namespace OrderManagementSystem
 {
@@ -15,11 +17,40 @@ namespace OrderManagementSystem
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
 
+
+            RegisterViews(builder);
+            RegisterViewModels(builder);
+            RegisterServices(builder);
+
 #if DEBUG
-    		builder.Logging.AddDebug();
+            builder.Logging.AddDebug();
 #endif
 
             return builder.Build();
         }
+
+
+        private static MauiAppBuilder RegisterViews(this MauiAppBuilder mauiAppBuilder)
+        {
+            mauiAppBuilder.Services.AddSingleton<MainPage>();
+            mauiAppBuilder.Services.AddTransient<CustomersPage>();
+            mauiAppBuilder.Services.AddTransient<AddCustomerPage>();
+            return mauiAppBuilder;
+        }
+
+        private static MauiAppBuilder RegisterViewModels(this MauiAppBuilder mauiAppBuilder)
+        {
+            mauiAppBuilder.Services.AddTransient<CustomersViewModel>();
+            return mauiAppBuilder;
+        }
+
+        private static MauiAppBuilder RegisterServices(this MauiAppBuilder mauiAppBuilder)
+        {
+            mauiAppBuilder.Services.AddSingleton(typeof(LocalDbService<>));
+            mauiAppBuilder.Services.AddSingleton<CustomerValidationService>();
+            return mauiAppBuilder;
+        }
+
+
     }
 }

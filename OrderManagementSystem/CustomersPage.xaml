@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="OrderManagementSystem.CustomersPage"
+             xmlns:viewModel="clr-namespace:OrderManagementSystem.ViewModel"
+             xmlns:model="clr-namespace:OrderManagementSystem.Model" 
+             Title="CustomersPage" >
+
+    <VerticalStackLayout Padding="10" BackgroundColor="LightGray">
+        <CollectionView x:Name="collectionView" ItemsSource="{Binding Customers}" SelectionMode="None">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+
+                <DataTemplate >
+                  
+                    <SwipeView>
+
+                        <SwipeView.RightItems>
+                            <SwipeItems>
+                                <SwipeItem Text="Delete" BackgroundColor="Red" Command="{Binding Source={RelativeSource   
+                                    AncestorType={x:Type viewModel:CustomersViewModel}}, Path=DeleteCustomerCommand}" CommandParameter="{Binding .}" />
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+
+                        <Border Padding="15" Margin="10" BackgroundColor="White">
+
+                            <Border.GestureRecognizers >
+                                <TapGestureRecognizer Command="{Binding Source={RelativeSource 
+                                    AncestorType={x:Type viewModel:CustomersViewModel}},Path=GoToAddCustomerPageCommand}" CommandParameter="{Binding .}" />
+                            </Border.GestureRecognizers>
+
+                            <HorizontalStackLayout Spacing="15" VerticalOptions="Center">
+
+                                <Image Source="user_icon.png" WidthRequest="40" HeightRequest="40" Aspect="AspectFit" />
+
+                                <VerticalStackLayout x:DataType="model:Customer">
+                                    <Label Text="{Binding LastName}" FontAttributes="Bold" FontSize="18" TextColor="Black" />
+                                    <Label Text="{Binding Name}" FontSize="16" TextColor="DarkGray" />
+                                </VerticalStackLayout>
+
+                            </HorizontalStackLayout>
+
+                        </Border>
+
+                    </SwipeView>
+                </DataTemplate>
+                
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button x:Name="AddCustomerButton" Text="Add New.." Command="{Binding GoToAddCustomerPageCommand}" />
+
+    </VerticalStackLayout>
+
+</ContentPage>
