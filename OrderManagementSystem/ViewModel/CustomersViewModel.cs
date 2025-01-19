@@ -1,26 +1,25 @@
-﻿using System.Collections.ObjectModel;
-using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
-using OrderManagementSystem.Model;
+﻿namespace OrderManagementSystem.ViewModel;
 
 using OrderManagementSystem.Service;
 using OrderManagementSystem.Validation;
 
-namespace OrderManagementSystem.ViewModel;
+using System.Collections.ObjectModel;
 
+using CommunityToolkit.Mvvm.Input;
+using OrderManagementSystem.Model;
+using CommunityToolkit.Mvvm.ComponentModel;
 
-[QueryProperty(nameof(Customer), "Customer")]
+//[QueryProperty(nameof(Customer), "Customer")]
 public partial class CustomersViewModel : ObservableObject
 {
 
-    private  ValidatableObject<string> name = new();
+    private ValidatableObject<string> name = new();
     private ValidatableObject<string> lastName = new();
     private ValidatableObject<string> mobile = new();
     private ValidatableObject<string> city = new();
     private ValidatableObject<string> address = new();
     private ValidatableObject<string> email = new();
     private string remarks = string.Empty;
-    private string addressRemarks = string.Empty;
 
 
     private bool isEditing; // Indicates if the page is in edit mode
@@ -28,7 +27,8 @@ public partial class CustomersViewModel : ObservableObject
 
     private readonly LocalDbService<Customer> dbservice;
     private ObservableCollection<Customer> customers = new();
-    
+
+
     public CustomersViewModel(LocalDbService<Customer> service, CustomerValidationService validation)
     {
         dbservice = service;
@@ -41,6 +41,11 @@ public partial class CustomersViewModel : ObservableObject
         Customers = new ObservableCollection<Customer>(customerList); // Populate ObservableCollection
     }
 
+
+    // <summary>
+    // Used for Add/Edit Customer
+    // </summary>
+    // <returns>Navigates in the previous Page (CustomersPage)</returns>
     [RelayCommand]
     public async Task SaveCustomer()
     {
@@ -53,21 +58,23 @@ public partial class CustomersViewModel : ObservableObject
             SelectedCustomer.Mobile = Mobile.Value;
             SelectedCustomer.City = City.Value;
             SelectedCustomer.Address = Address.Value;
-            SelectedCustomer.AddressRemarks = AddressRemarks;
             SelectedCustomer.Email = Email.Value;
             SelectedCustomer.Remarks = Remarks;
-
             await dbservice.UpdateItem(SelectedCustomer); // Update database
         }
         else
-        {    // Add New Customer
-            await dbservice.AddItem(new Customer(
-                Name.Value, LastName.Value, Mobile.Value, City.Value,
-                Address.Value, AddressRemarks, Email.Value, Remarks));
-        }
-        
-        await Shell.Current.GoToAsync(".."); // Navigate back
+        {
+            // TODO: Customer Class must be Abstract Class (New Customer Not Supported).
+            // You can't create a simple Customer, you should crate HouseCustomer or CarCustomer.
+            Customer customer = new Customer( 
+            Name.Value, LastName.Value, Mobile.Value,
+            City.Value, Address.Value, Email.Value, Remarks);
 
+            await dbservice.AddItem(customer); // Add to database
+            Customers.Add(customer); // Update UI
+        }
+
+        await Shell.Current.GoToAsync(".."); // Navigate back
     }
 
 
@@ -75,46 +82,39 @@ public partial class CustomersViewModel : ObservableObject
     public async Task DeleteCustomer(Customer customer)
     {
         if (customer == null) return;
-    
         await dbservice.RemoveItem(customer); // Remove from database
         Customers.Remove(customer); // Update UI
     }
 
+    [RelayCommand]
+    Task NagivationToAdd() =>
+    Shell.Current.GoToAsync(nameof(AddCustomerPage));
+
 
     [RelayCommand]
-    public async Task GoToAddCustomerPage(Customer customer)
+    public async Task NagivationToEdit(Customer customer)
     {
         SelectedCustomer = customer; // Store the selected customer
-        ApplyCustomerData();         // Populate the viewmodel fields
-
+       
         var navigationParameters = new Dictionary<string, object>
         { { "Customer", SelectedCustomer } };
 
         await Shell.Current.GoToAsync(nameof(AddCustomerPage), navigationParameters);
     }
 
-
-    public void ApplyCustomerData()
+    [RelayCommand]
+    public async Task NavigationToCustomerHouse(Customer customer)
     {
-        if (SelectedCustomer != null)
-        {
-            Name.Value = SelectedCustomer.Name;
-            LastName.Value = SelectedCustomer.LastName;
-            Mobile.Value = SelectedCustomer.Mobile;
-            City.Value = SelectedCustomer.City;
-            Address.Value = SelectedCustomer.Address;
-            AddressRemarks = SelectedCustomer.AddressRemarks;
-            Email.Value = SelectedCustomer.Email;
-            Remarks = SelectedCustomer.Remarks;          
-        }
+        await Shell.Current.GoToAsync(nameof(CustomerHousePage),
+        new Dictionary<string, object>{ { "Customer", customer } });
     }
+
 
     private bool ValidateInputs()
     {
         return Name.Validate() & LastName.Validate() & Mobile.Validate()
                & City.Validate() & Address.Validate() & Email.Validate();
     }
-
 
     #region "Public Properties"
     public ValidatableObject<string> Name
@@ -137,9 +137,6 @@ public partial class CustomersViewModel : ObservableObject
 
     public String Remarks
     { get => remarks; set => SetProperty(ref remarks, value); }
-
-    public String AddressRemarks
-    { get => addressRemarks; set => SetProperty(ref addressRemarks, value); }
 
     public Customer SelectedCustomer
     { get => selectedCustomer; set => SetProperty(ref selectedCustomer, value); }

@@ -3,14 +3,12 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="OrderManagementSystem.CustomersPage"
              xmlns:viewModel="clr-namespace:OrderManagementSystem.ViewModel"
-             xmlns:model="clr-namespace:OrderManagementSystem.Model" 
+             xmlns:model="clr-namespace:OrderManagementSystem.Model"          
              Title="CustomersPage" >
 
     <VerticalStackLayout Padding="10" BackgroundColor="LightGray">
-        <CollectionView x:Name="collectionView" ItemsSource="{Binding Customers}" SelectionMode="None">
-            <CollectionView.ItemsLayout>
-                <LinearItemsLayout Orientation="Vertical" />
-            </CollectionView.ItemsLayout>
+        <CollectionView ItemsSource="{Binding Customers}" SelectionMode="None">
+      
             <CollectionView.ItemTemplate>
 
                 <DataTemplate >
@@ -19,8 +17,8 @@
 
                         <SwipeView.RightItems>
                             <SwipeItems>
-                                <SwipeItem Text="Delete" BackgroundColor="Red" Command="{Binding Source={RelativeSource   
-                                    AncestorType={x:Type viewModel:CustomersViewModel}}, Path=DeleteCustomerCommand}" CommandParameter="{Binding .}" />
+                                <SwipeItem Text="Delete" BackgroundColor="Red" Command="{Binding Source={RelativeSource                   
+                                           AncestorType={x:Type viewModel:CustomersViewModel}}, Path=DeleteCustomerCommand}" CommandParameter="{Binding .}" />
                             </SwipeItems>
                         </SwipeView.RightItems>
 
@@ -28,17 +26,22 @@
 
                             <Border.GestureRecognizers >
                                 <TapGestureRecognizer Command="{Binding Source={RelativeSource 
-                                    AncestorType={x:Type viewModel:CustomersViewModel}},Path=GoToAddCustomerPageCommand}" CommandParameter="{Binding .}" />
+                                 AncestorType={x:Type viewModel:CustomersViewModel}},Path=NagivationToEditCommand}" CommandParameter="{Binding .}" />
                             </Border.GestureRecognizers>
 
                             <HorizontalStackLayout Spacing="15" VerticalOptions="Center">
 
-                                <Image Source="user_icon.png" WidthRequest="40" HeightRequest="40" Aspect="AspectFit" />
+                                <Image Source="user.png" WidthRequest="40" HeightRequest="40" Aspect="AspectFit" />
 
                                 <VerticalStackLayout x:DataType="model:Customer">
-                                    <Label Text="{Binding LastName}" FontAttributes="Bold" FontSize="18" TextColor="Black" />
                                     <Label Text="{Binding Name}" FontSize="16" TextColor="DarkGray" />
+                                    <Label Text="{Binding LastName}" FontAttributes="Bold" FontSize="18" TextColor="Black" />
                                 </VerticalStackLayout>
+
+
+                                <ImageButton Source="house.png" WidthRequest="40" HeightRequest="40"  
+                                             Aspect="AspectFit" HorizontalOptions="End"  VerticalOptions="Center" CommandParameter="{Binding .}"
+                                             Command="{Binding Source={RelativeSource AncestorType={x:Type viewModel:CustomersViewModel}}, Path=NavigationToCustomerHouseCommand}"/>
 
                             </HorizontalStackLayout>
 
@@ -50,7 +53,7 @@
             </CollectionView.ItemTemplate>
         </CollectionView>
 
-        <Button x:Name="AddCustomerButton" Text="Add New.." Command="{Binding GoToAddCustomerPageCommand}" />
+        <Button x:Name="AddCustomerButton" Text="Add New.." Command="{Binding NagivationToAddCommand}" />
 
     </VerticalStackLayout>
 

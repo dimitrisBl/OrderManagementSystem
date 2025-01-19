@@ -27,6 +27,12 @@ public partial class CustomersPage : ContentPage
     }
 
 
+    protected override async void OnNavigatedTo(NavigatedToEventArgs args)
+    {
+        base.OnNavigatedTo(args);
+    }
+
+
 
 
 }
