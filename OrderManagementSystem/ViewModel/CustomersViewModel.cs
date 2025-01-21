@@ -98,7 +98,7 @@ public partial class CustomersViewModel : ObservableObject
        
         var navigationParameters = new Dictionary<string, object>
         { { "Customer", SelectedCustomer } };
-
+       
         await Shell.Current.GoToAsync(nameof(AddCustomerPage), navigationParameters);
     }
 

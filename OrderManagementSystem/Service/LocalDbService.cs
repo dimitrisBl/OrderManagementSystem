@@ -15,10 +15,9 @@ public class LocalDbService<T> : ILocalDbService where T : class, IEntity, new()
     {
         var dbPath = Path.Combine(FileSystem.AppDataDirectory, DB_NAME);
         _connection = new SQLiteAsyncConnection(dbPath);
-        // _connection.CreateTableAsync<T>().ConfigureAwait(false);
-        // _ = _connection.CreateTableAsync<T>().ConfigureAwait(false); // Ensure table is created
-       // _connection.CreateTableAsync<T>();
     }
+
+
     // Ensures the database table exists
     public async Task InitializeDatabaseAsync()
     {
@@ -31,9 +30,15 @@ public class LocalDbService<T> : ILocalDbService where T : class, IEntity, new()
             Debug.Print($"Error initializing database: {ex.Message}");
         }
     }
+
     public async Task<List<T>> GetAll()
     {
         return await _connection.Table<T>().ToListAsync();
+    }
+
+    public async Task<T> GetById(int id)
+    {
+        return await _connection.FindAsync<T>(id);
     }
 
     public async Task AddItem(T item)
