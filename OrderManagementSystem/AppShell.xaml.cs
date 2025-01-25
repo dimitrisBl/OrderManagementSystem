@@ -1,4 +1,6 @@
-﻿namespace OrderManagementSystem
+﻿using OrderManagementSystem.Model;
+
+namespace OrderManagementSystem
 {
     public partial class AppShell : Shell
     {
@@ -6,6 +8,7 @@
         {
             InitializeComponent();
             Routing.RegisterRoute(nameof(AddCustomerPage), typeof(AddCustomerPage));
+            Routing.RegisterRoute(nameof(CustomerHousePage), typeof(CustomerHousePage));
         }
     }
 }

@@ -35,12 +35,14 @@ namespace OrderManagementSystem
             mauiAppBuilder.Services.AddSingleton<MainPage>();
             mauiAppBuilder.Services.AddTransient<CustomersPage>();
             mauiAppBuilder.Services.AddTransient<AddCustomerPage>();
+            mauiAppBuilder.Services.AddTransient<CustomerHousePage>();
             return mauiAppBuilder;
         }
 
         private static MauiAppBuilder RegisterViewModels(this MauiAppBuilder mauiAppBuilder)
         {
             mauiAppBuilder.Services.AddTransient<CustomersViewModel>();
+            mauiAppBuilder.Services.AddTransient<CustomerHouseViewModel>();
             return mauiAppBuilder;
         }
 

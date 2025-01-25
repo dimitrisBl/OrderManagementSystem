@@ -1,8 +1,9 @@
-using System.ComponentModel.DataAnnotations;
+namespace OrderManagementSystem;
+
 using OrderManagementSystem.Model;
 using OrderManagementSystem.ViewModel;
-
-namespace OrderManagementSystem;
+using System.ComponentModel.DataAnnotations;
+using System.Diagnostics.CodeAnalysis;
 
 [QueryProperty(nameof(Customer), "Customer")]
 public partial class AddCustomerPage : ContentPage
@@ -10,7 +11,8 @@ public partial class AddCustomerPage : ContentPage
     [Required]
     private CustomersViewModel _viewModel;
 
-    public Customer Customer { get; set; } = new Customer();// For Query Property Binding
+    [AllowNull]
+    public Customer Customer { get; set; } = null; // For Query Property Binding
 
     public AddCustomerPage(CustomersViewModel viewBinding)
     {
@@ -25,15 +27,22 @@ public partial class AddCustomerPage : ContentPage
 
         if (Customer != null)
         {
-            _viewModel.SelectedCustomer = Customer;
+            SetPageFieldsValues();
             _viewModel.IsEditing = true;
-            _viewModel.ApplyCustomerData();
-        }
-        else
-        {
-            _viewModel.IsEditing = false;
-            _viewModel.ApplyCustomerData(); // Clear fields
+            _viewModel.SelectedCustomer = Customer;
         }
     }
+
+    private void SetPageFieldsValues()
+    {
+        _viewModel.Name.Value = Customer.Name;
+        _viewModel.LastName.Value = Customer.LastName;
+        _viewModel.Mobile.Value = Customer.Mobile;
+        _viewModel.City.Value = Customer.City;
+        _viewModel.Address.Value = Customer.Address;
+        _viewModel.Email.Value = Customer.Email;
+        _viewModel.Remarks = Customer.Remarks;
+    }
+
 
 }

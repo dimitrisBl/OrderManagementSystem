@@ -54,20 +54,16 @@
                        IsVisible="{Binding Email.IsValid, Converter={StaticResource InverseBoolConverter}}" />
             </VerticalStackLayout>
 
-            <!-- AddressRemarks Entry -->
-            <VerticalStackLayout>
-                <Entry x:Name="AddressRemarksEntryField" Placeholder="Enter Address Remarks" Text="{Binding AddressRemarks}" />
-            </VerticalStackLayout>
-
             <!-- Remarks Entry -->
             <VerticalStackLayout>
                 <Entry x:Name="remarksEntryField" Placeholder="Enter Remarks" Text="{Binding Remarks}" />
             </VerticalStackLayout>
 
-            <!-- Save Button at the bottom -->
+             <!--Save Button at the bottom--> 
             <Button Text="Save" Command="{Binding SaveCustomerCommand}" 
                     BackgroundColor="RoyalBlue" TextColor="White"
-                    VerticalOptions="End" HorizontalOptions="FillAndExpand" />
+                    VerticalOptions="End" HorizontalOptions="FillAndExpand"/>
+           
 
         </VerticalStackLayout>
     </ScrollView>

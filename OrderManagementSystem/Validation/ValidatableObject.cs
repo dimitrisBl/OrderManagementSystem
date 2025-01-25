@@ -3,13 +3,16 @@ using OrderManagementSystem.Interfaces;
 using CommunityToolkit.Mvvm.ComponentModel;
 using System.Collections.ObjectModel;
 using System.ComponentModel.DataAnnotations;
+using System.Diagnostics.CodeAnalysis;
 
 
 namespace OrderManagementSystem.Validation;
 
 public class ValidatableObject<T> : ObservableObject 
 {
+    [AllowNull]
     private T _value;
+
     private bool _isValid;
 
     [Required]
