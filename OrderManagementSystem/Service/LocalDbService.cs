@@ -10,27 +10,21 @@ public class LocalDbService<T> : ILocalDbService where T : class, IEntity, new()
 {
     private const string DB_NAME = "order_management_app_local_db.db3";
     private readonly SQLiteAsyncConnection _connection;
-
+    private readonly Lazy<Task> _initializationTask;
     public LocalDbService()
     {
         var dbPath = Path.Combine(FileSystem.AppDataDirectory, DB_NAME);
         _connection = new SQLiteAsyncConnection(dbPath);
-        // _connection.CreateTableAsync<T>().ConfigureAwait(false);
-        // _ = _connection.CreateTableAsync<T>().ConfigureAwait(false); // Ensure table is created
-       // _connection.CreateTableAsync<T>();
-    }
-    // Ensures the database table exists
-    public async Task InitializeDatabaseAsync()
-    {
-        try
+        _initializationTask = new Lazy<Task>(async () =>
         {
             await _connection.CreateTableAsync<T>();
-        }
-        catch (Exception ex)
-        {
-            Debug.Print($"Error initializing database: {ex.Message}");
-        }
+        });
     }
+    // Ensures the database table exists
+public Task InitializeDatabaseAsync()
+{
+    return _initializationTask.Value; // Ensure single initialization
+}
     public async Task<List<T>> GetAll()
     {
         return await _connection.Table<T>().ToListAsync();
@@ -71,7 +65,17 @@ public class LocalDbService<T> : ILocalDbService where T : class, IEntity, new()
     }
     public async Task<List<T>> GetFiltered(string whereStatement)
     {
-        string query = $"SELECT * FROM {typeof(T).Name.ToUpperInvariant()} WHERE {whereStatement}";
-        return await _connection.QueryAsync<T>(query);
+        var tableAttribute = Attribute.GetCustomAttribute(typeof(T), typeof(TableAttribute)) as TableAttribute;
+        string tableName = tableAttribute?.Name ?? typeof(T).Name.ToUpperInvariant(); // Default to class name if attribute is missing
+
+        string query = $"SELECT * FROM {tableName} WHERE {whereStatement}";
+        try
+        {
+            return await _connection.QueryAsync<T>(query);
+        }catch(Exception ex)
+        {
+            Debug.Print("Error on GetFitlered: " + ex.Message);
+            return new List<T>();
+        }
     }
 }

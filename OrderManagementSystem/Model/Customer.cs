@@ -39,16 +39,19 @@ public class Customer : IEntity
     [Column("REMARKS")]
     public string Remarks { get; set; }
 
+    // Sync status (to track sync state with MySQL)
+    [Column("SYNC_STATUS")]
+    public string SyncStatus { get; set; } = "Pending";  // Possible values: "Pending", "Synced"
 
     // Public parameterless constructor
     public Customer()
     {
     }
 
-    public Customer(string name, string lastName, string mobile, string city, string address, string addressRemarks, string email,string description)
+    public Customer(string name, string lastName, string mobile, string city, string address, string addressRemarks, string email,string description,string syncStatus)
     {
         Name = name; LastName = lastName; Mobile = mobile; City = city;
-        Address = address; AddressRemarks = addressRemarks; Email = email; Remarks = description;
+        Address = address; AddressRemarks = addressRemarks; Email = email; Remarks = description; SyncStatus = syncStatus;
     }
 
 
