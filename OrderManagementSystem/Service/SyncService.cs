@@ -16,18 +16,22 @@ namespace OrderManagementSystem.Service
             _httpClient = httpClient;
         }
 
-        public async Task<bool> SyncSingleEntityAsync(T entity,bool update)
+        public async Task<bool> SyncSingleEntityAsync(T entity,string action,int? id=null)
         {
             try
             {
                 HttpResponseMessage response = new HttpResponseMessage();
-                if (update) 
+                if (action == "UPDATE") 
                 {
                     response= await _httpClient.PutAsJsonAsync($"/{typeof(T).Name.ToLower()}s", entity); 
                 }
-                else 
+                else  if(action == "INSERT")
                 {
                     response=await _httpClient.PostAsJsonAsync($"/{typeof(T).Name.ToLower()}s", entity);
+                }
+                else if (action == "DELETE")
+                {
+                    response = await _httpClient.DeleteAsync($"/{typeof(T).Name.ToLower()}s?id="+ id);
                 }
                 Debug.WriteLine($"Response Status Code: {response.StatusCode}");
                 Debug.WriteLine($"Response Reason Phrase: {response.ReasonPhrase}");

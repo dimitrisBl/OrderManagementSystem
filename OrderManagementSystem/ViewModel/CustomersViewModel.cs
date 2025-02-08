@@ -1,4 +1,5 @@
-﻿using System.Collections.ObjectModel;
+﻿using System;
+using System.Collections.ObjectModel;
 using System.Diagnostics;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -79,12 +80,12 @@ public partial class CustomersViewModel : ObservableObject
         if (customer != null)
         {
             customer.SyncStatus = "Synced"; // Assign after saving
-            await SyncDataAsync(customer, IsEditing);
+            await SyncDataAsync(customer, IsEditing ? "UPDATE" : "INSERT");
         }
     }
 
 
-    public async Task SyncDataAsync(Customer customer,bool isEditing)
+    public async Task SyncDataAsync(Customer customer,string action)
     {
         try
         {
@@ -102,7 +103,7 @@ public partial class CustomersViewModel : ObservableObject
                 return;
             }
 
-            bool success = await syncService.SyncSingleEntityAsync(customer, isEditing);
+            bool success = await syncService.SyncSingleEntityAsync(customer, action);
 
             if (success)
             {
@@ -122,6 +123,7 @@ public partial class CustomersViewModel : ObservableObject
         if (customer == null) return;
 
         await dbservice.RemoveItem(customer);
+        await syncService.SyncSingleEntityAsync(customer, "DELETE",customer.Id);
         Customers.Remove(customer);
     }
 
