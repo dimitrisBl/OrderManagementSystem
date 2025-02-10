@@ -1,12 +1,12 @@
-﻿
+﻿namespace OrderManagementSystem.Validation;
 
+using System.Diagnostics.CodeAnalysis;
 using System.Text.RegularExpressions;
 using OrderManagementSystem.Interfaces;
 
-namespace OrderManagementSystem.Validation;
-
 public class OptionalEmailRule : IValidationRule<string>
 {
+    [AllowNull]
     public string ValidationMessage { get; set; }
 
     public bool Check(string value)

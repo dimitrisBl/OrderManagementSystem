@@ -28,15 +28,16 @@ public partial class CustomersViewModel : ObservableObject
     private readonly LocalDbService<Customer> dbservice;
     private ObservableCollection<Customer> customers = new();
 
-
-    public CustomersViewModel(LocalDbService<Customer> service, CustomerValidationService validation)
+    // public CustomersViewModel(LocalDbService<Customer> service, CustomerValidationService validation)
+    public CustomersViewModel(CustomerValidationService validation)
     {
-        dbservice = service;
+        dbservice = DatabaseInitializer.CustomersService;
         validation.InitializeValidationRules(Name, LastName, Mobile, City, Address, Email);
     }
+
     public async Task LoadCustomersAsync()
     {
-        await dbservice.InitializeDatabaseAsync(); // Ensure database table exists
+        //await dbservice.InitializeDatabaseAsync(); // Ensure database table exists
         var customerList = await dbservice.GetAll(); // Fetch from DB
         Customers = new ObservableCollection<Customer>(customerList); // Populate ObservableCollection
     }
@@ -64,8 +65,6 @@ public partial class CustomersViewModel : ObservableObject
         }
         else
         {
-            // TODO: Customer Class must be Abstract Class (New Customer Not Supported).
-            // You can't create a simple Customer, you should crate HouseCustomer or CarCustomer.
             Customer customer = new Customer( 
             Name.Value, LastName.Value, Mobile.Value,
             City.Value, Address.Value, Email.Value, Remarks);
@@ -103,9 +102,10 @@ public partial class CustomersViewModel : ObservableObject
     }
 
     [RelayCommand]
-    public async Task NavigationToCustomerHouse(Customer customer)
+    public async Task NavigationToCustomerItems(Customer customer)
     {
-        await Shell.Current.GoToAsync(nameof(CustomerHousePage),
+        customer = await dbservice.GetById(customer.Id);
+        await Shell.Current.GoToAsync(nameof(CustomerItemsPage),
         new Dictionary<string, object>{ { "Customer", customer } });
     }
 
@@ -115,6 +115,7 @@ public partial class CustomersViewModel : ObservableObject
         return Name.Validate() & LastName.Validate() & Mobile.Validate()
                & City.Validate() & Address.Validate() & Email.Validate();
     }
+
 
     #region "Public Properties"
     public ValidatableObject<string> Name

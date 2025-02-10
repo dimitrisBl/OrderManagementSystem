@@ -1,4 +1,6 @@
-﻿namespace OrderManagementSystem
+﻿using OrderManagementSystem.Service;
+
+namespace OrderManagementSystem
 {
     public partial class App : Application
     {
@@ -10,6 +12,12 @@
         protected override Window CreateWindow(IActivationState? activationState)
         {
             return new Window(new AppShell());
+        }
+
+        protected override async void OnStart()
+        {
+            base.OnStart();
+            await DatabaseInitializer.InitializeLocalDatabase();
         }
     }
 }

@@ -5,25 +5,42 @@ using ColumnAttribute = SQLite.ColumnAttribute;
 using TableAttribute = SQLite.TableAttribute;
 
 using OrderManagementSystem.Interfaces;
+using OrderManagementSystem.Service;
+using System.Diagnostics.CodeAnalysis;
 
 [Table("CUSTOMERS")]
 public class Customer : IEntity
 {
+    [AllowNull]
     private int _id;
+
+    [AllowNull]
     private string _name;
+
+    [AllowNull]
     private string _lastName;
+
+    [AllowNull]
     private string _mobile;
+
+    [AllowNull]
     private string _city;
+
+    [AllowNull]
     private string _address;
+
+    [AllowNull]
     private string _email;
+
+    [AllowNull]
     private string _remarks;
-   
-  
+
     // Public parameterless constructor
     public Customer() { }
 
     public Customer(string name, string lastName, string mobile, string city, string address, string email,string remarks)
     {
+       // _items = new List<object>();
         Name = name; LastName = lastName; Mobile = mobile;
         City = city; Address = address;  Email = email; Remarks = remarks;
     }
@@ -31,7 +48,7 @@ public class Customer : IEntity
     [PrimaryKey]
     [AutoIncrement]
     [Column("ID")]
-    public int Id 
+    public int Id
     { get { return _id; } set { _id = value; } }
 
     [Column("NAME")]
@@ -61,5 +78,4 @@ public class Customer : IEntity
     [Column("REMARKS")]
     public string Remarks
     { get { return _remarks; } set { _remarks = value; } }
-
 }

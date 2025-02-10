@@ -35,14 +35,14 @@ namespace OrderManagementSystem
             mauiAppBuilder.Services.AddSingleton<MainPage>();
             mauiAppBuilder.Services.AddTransient<CustomersPage>();
             mauiAppBuilder.Services.AddTransient<AddCustomerPage>();
-            mauiAppBuilder.Services.AddTransient<CustomerHousePage>();
+            mauiAppBuilder.Services.AddTransient<CustomerItemsPage>();
             return mauiAppBuilder;
         }
 
         private static MauiAppBuilder RegisterViewModels(this MauiAppBuilder mauiAppBuilder)
         {
             mauiAppBuilder.Services.AddTransient<CustomersViewModel>();
-            mauiAppBuilder.Services.AddTransient<CustomerHouseViewModel>();
+            mauiAppBuilder.Services.AddTransient<CustomerItemsViewModel>();
             return mauiAppBuilder;
         }
 
@@ -52,7 +52,6 @@ namespace OrderManagementSystem
             mauiAppBuilder.Services.AddSingleton<CustomerValidationService>();
             return mauiAppBuilder;
         }
-
 
     }
 }
