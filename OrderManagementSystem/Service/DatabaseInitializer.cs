@@ -51,7 +51,6 @@ public class DatabaseInitializer
     public static LocalDbService<House> HousesService => _housesService;
     public static LocalDbService<Customer> CustomersService => _customersService;
 
-
     public static async Task AddItem(ICustomerItem item) => await item.Add();
     public static async Task RemoveItem(ICustomerItem item) => await item.Remove();
     public static async Task UpdateItem(ICustomerItem item) => await item.Update();

@@ -7,12 +7,10 @@ namespace OrderManagementSystem.Service
 {
     public class SyncService<T> where T : class, IEntity, new()
     {
-        private readonly LocalDbService<T> _localDbService;
         private readonly HttpClient _httpClient;
 
-        public SyncService(LocalDbService<T> localDbService, HttpClient httpClient)
+        public SyncService(HttpClient httpClient)
         {
-            _localDbService = localDbService;
             _httpClient = httpClient;
         }
 
