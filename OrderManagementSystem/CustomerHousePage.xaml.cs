@@ -2,8 +2,6 @@ namespace OrderManagementSystem;
 
 using OrderManagementSystem.ViewModel;
 
-
-
 public partial class CustomerHousePage : ContentPage
 {
 

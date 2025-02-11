@@ -7,17 +7,9 @@ using System.Collections.ObjectModel;
 using System.Diagnostics;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using OrderManagementSystem.Interfaces;
 using OrderManagementSystem.Model;
 using OrderManagementSystem.Service;
 using OrderManagementSystem.Validation;
-
-using System.Collections.ObjectModel;
-
-
-using CommunityToolkit.Mvvm.Input;
-using OrderManagementSystem.Model;
-using CommunityToolkit.Mvvm.ComponentModel;
 
 
 public partial class CustomersViewModel : ObservableObject
@@ -83,7 +75,7 @@ public partial class CustomersViewModel : ObservableObject
             // Add New Customer
             customer = new Customer(
                 Name.Value, LastName.Value, Mobile.Value, City.Value,
-                Address.Value, AddressRemarks, Email.Value, Remarks, "Pending");
+                Address.Value, Email.Value, Remarks, "Pending");
 
             await dbservice.AddItem(customer);
         }

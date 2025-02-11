@@ -22,10 +22,10 @@ public class Customer : IEntity
     // Public parameterless constructor
     public Customer() { }
 
-    public Customer(string name, string lastName, string mobile, string city, string address, string email,string remarks)
+    public Customer(string name, string lastName, string mobile, string city, string address, string email,string remarks, string syncStatus)
     {
         Name = name; LastName = lastName; Mobile = mobile;
-        City = city; Address = address;  Email = email; Remarks = remarks;
+        City = city; Address = address;  Email = email; Remarks = remarks; SyncStatus = syncStatus;
     }
 
     [PrimaryKey]
@@ -65,16 +65,5 @@ public class Customer : IEntity
     // Sync status (to track sync state with MySQL)
     [Column("SYNC_STATUS")]
     public string SyncStatus { get; set; } = "Pending";  // Possible values: "Pending", "Synced"
-
-    // Public parameterless constructor
-    public Customer()
-    {
-    }
-
-    public Customer(string name, string lastName, string mobile, string city, string address, string addressRemarks, string email,string description,string syncStatus)
-    {
-        Name = name; LastName = lastName; Mobile = mobile; City = city;
-        Address = address; AddressRemarks = addressRemarks; Email = email; Remarks = description; SyncStatus = syncStatus;
-    }
 
 }

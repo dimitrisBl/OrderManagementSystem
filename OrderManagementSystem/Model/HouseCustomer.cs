@@ -9,7 +9,7 @@ public class HouseCustomer : Customer, ICustomer<House>
     public HouseCustomer() { }
 
     public HouseCustomer(string name, string lastName, string mobile, string city, string address, string email, string description)
-         : base(name, lastName, mobile, city, address, email, description)
+         : base(name, lastName, mobile, city, address, email, description,"")
     {
         houses = new List<House>();
     }

@@ -15,6 +15,10 @@ public class LocalDbService<T> : ILocalDbService where T : class, IEntity, new()
     {
         var dbPath = Path.Combine(FileSystem.AppDataDirectory, DB_NAME);
         _connection = new SQLiteAsyncConnection(dbPath);
+        _initializationTask = new Lazy<Task>(async () =>
+        {
+            await _connection.CreateTableAsync<T>();
+        });
     }
 
 
