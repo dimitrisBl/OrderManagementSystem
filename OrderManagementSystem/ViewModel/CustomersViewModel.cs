@@ -31,18 +31,18 @@ public partial class CustomersViewModel : ObservableObject
     private ObservableCollection<Customer> customers = new();
 
 
-    public CustomersViewModel(LocalDbService<Customer> service, CustomerValidationService validation, SyncService<Customer> sync)
+    public CustomersViewModel(CustomerValidationService validation,SyncService<Customer> sync)
     {
-        dbservice = service;
+        dbservice = DatabaseInitializer.CustomersService;
         syncService = sync;
         validation.InitializeValidationRules(Name, LastName, Mobile, City, Address, Email);
     }
 
     public async Task LoadCustomersAsync()
     {
-        await dbservice.InitializeDatabaseAsync();
-        var customerList = await dbservice.GetAll();
-        Customers = new ObservableCollection<Customer>(customerList);
+        //await dbservice.InitializeDatabaseAsync(); // Ensure database table exists
+        var customerList = await dbservice.GetAll(); // Fetch from DB
+        Customers = new ObservableCollection<Customer>(customerList); // Populate ObservableCollection
     }
 
 
@@ -74,9 +74,8 @@ public partial class CustomersViewModel : ObservableObject
         {
             // Add New Customer
             customer = new Customer(
-                Name.Value, LastName.Value, Mobile.Value, City.Value,
-                Address.Value, Email.Value, Remarks, "Pending");
-
+            Name.Value, LastName.Value, Mobile.Value, City.Value,
+            Address.Value, Email.Value, Remarks, "Pending");
             await dbservice.AddItem(customer);
         }
 
@@ -138,11 +137,21 @@ public partial class CustomersViewModel : ObservableObject
     Shell.Current.GoToAsync(nameof(AddCustomerPage));
 
 
+    [RelayCommand]
+    public async Task NavigationToCustomerItems(Customer customer)
+    {
+        customer = await dbservice.GetById(customer.Id);
+        await Shell.Current.GoToAsync(nameof(CustomerItemsPage),
+        new Dictionary<string, object>{ { "Customer", customer } });
+    }
+
+
     private bool ValidateInputs()
     {
         return Name.Validate() & LastName.Validate() & Mobile.Validate()
                & City.Validate() & Address.Validate() & Email.Validate();
     }
+
 
     #region "Public Properties"
 

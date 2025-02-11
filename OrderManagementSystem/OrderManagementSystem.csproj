@@ -73,10 +73,16 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <Compile Update="CustomerItemspage.xaml.cs">
+	    <DependentUpon>CustomerItemspage.xaml</DependentUpon>
+	  </Compile>
+	</ItemGroup>
+
+	<ItemGroup>
 	  <MauiXaml Update="AddCustomerPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="CustomerHousePage.xaml">
+	  <MauiXaml Update="CustomerItemspage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="CustomersPage.xaml">

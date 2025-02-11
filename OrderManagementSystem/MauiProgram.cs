@@ -35,14 +35,14 @@ namespace OrderManagementSystem
             mauiAppBuilder.Services.AddSingleton<MainPage>();
             mauiAppBuilder.Services.AddTransient<CustomersPage>();
             mauiAppBuilder.Services.AddTransient<AddCustomerPage>();
-            mauiAppBuilder.Services.AddTransient<CustomerHousePage>();
+            mauiAppBuilder.Services.AddTransient<CustomerItemsPage>();
             return mauiAppBuilder;
         }
 
         private static MauiAppBuilder RegisterViewModels(this MauiAppBuilder mauiAppBuilder)
         {
             mauiAppBuilder.Services.AddTransient<CustomersViewModel>();
-            mauiAppBuilder.Services.AddTransient<CustomerHouseViewModel>();
+            mauiAppBuilder.Services.AddTransient<CustomerItemsViewModel>();
             return mauiAppBuilder;
         }
 
@@ -64,20 +64,10 @@ namespace OrderManagementSystem
 
             mauiAppBuilder.Services.AddSingleton<CustomerValidationService>();
 
-            // Ensure database is initialized at startup properly
-            InitializeDatabase(mauiAppBuilder.Services);
 
             return mauiAppBuilder;
         }
 
-        private static async void InitializeDatabase(IServiceCollection services)
-        {
-            using var serviceProvider = services.BuildServiceProvider();
-            var dbService = serviceProvider.GetService<LocalDbService<Customer>>();
-            if (dbService != null)
-            {
-                await dbService.InitializeDatabaseAsync();
-            }
-        }
+ 
     }
 }

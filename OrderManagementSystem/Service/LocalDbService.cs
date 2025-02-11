@@ -1,30 +1,17 @@
-﻿using System.Diagnostics;
-using OrderManagementSystem.Interfaces;
+﻿namespace OrderManagementSystem.Service;
+
 using SQLite;
 
-
-namespace OrderManagementSystem.Service;
-
+using System.Diagnostics;
+using OrderManagementSystem.Interfaces;
 
 public class LocalDbService<T> : ILocalDbService where T : class, IEntity, new()
 {
-    private const string DB_NAME = "order_management_app_local_db.db3";
     private readonly SQLiteAsyncConnection _connection;
-    private readonly Lazy<Task> _initializationTask;
+
     public LocalDbService()
     {
-        var dbPath = Path.Combine(FileSystem.AppDataDirectory, DB_NAME);
-        _connection = new SQLiteAsyncConnection(dbPath);
-        _initializationTask = new Lazy<Task>(async () =>
-        {
-            await _connection.CreateTableAsync<T>();
-        });
-    }
-
-
-    public Task InitializeDatabaseAsync()
-    {
-        return _initializationTask.Value; // Ensure single initialization
+        _connection = DatabaseInitializer.Connection;
     }
 
     public async Task<List<T>> GetAll()
@@ -84,5 +71,6 @@ public class LocalDbService<T> : ILocalDbService where T : class, IEntity, new()
             Debug.Print("Error on GetFitlered: " + ex.Message);
             return new List<T>();
         }
+
     }
 }

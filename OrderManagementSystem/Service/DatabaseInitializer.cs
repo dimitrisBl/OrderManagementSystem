@@ -1,0 +1,75 @@
+﻿namespace OrderManagementSystem.Service;
+
+using SQLite;
+using System.Diagnostics;
+
+using OrderManagementSystem.Model;
+using System.Diagnostics.CodeAnalysis;
+using OrderManagementSystem.Interfaces;
+
+
+public class DatabaseInitializer
+{
+    // Local DB Name
+    private const string DB_NAME = "order_management_app_local_db.db3";
+
+    [AllowNull]
+    private static SQLiteAsyncConnection _connection;
+
+    private static readonly LocalDbService<Car> _carsService = new();
+    private static readonly LocalDbService<House> _housesService = new();
+    private static readonly LocalDbService<Customer> _customersService = new();
+
+    public  static  SQLiteAsyncConnection Connection
+    {
+        get
+        {
+            if (_connection == null)
+            {
+                var dbPath = Path.Combine(FileSystem.AppDataDirectory, DB_NAME);
+                _connection = new SQLiteAsyncConnection(dbPath);
+            }
+            return _connection;
+        }
+    }
+
+    public static async Task InitializeLocalDatabase() 
+    {
+        try
+        {
+            await Connection.CreateTableAsync<Car>();
+            await Connection.CreateTableAsync<House>();
+            await Connection.CreateTableAsync<Customer>();
+        }
+        catch (Exception ex)
+        {
+            Debug.Print($"Error initializing database: {ex.Message}");
+        }
+    }
+
+    public static LocalDbService<Car> CarsService => _carsService;
+    public static LocalDbService<House> HousesService => _housesService;
+    public static LocalDbService<Customer> CustomersService => _customersService;
+
+
+    public static async Task AddItem(ICustomerItem item) => await item.Add();
+    public static async Task RemoveItem(ICustomerItem item) => await item.Remove();
+    public static async Task UpdateItem(ICustomerItem item) => await item.Update();
+
+    public static async Task<List<ICustomerItem>> GetCustomerItems(int customerID)
+    {
+        // GET Customer ITEMS
+        List<Car> cars =  await CarsService.GetFiltered($"CUSTOMER_ID = '{customerID}'");
+        List<House> houses = await HousesService.GetFiltered($"CUSTOMER_ID = '{customerID}'");
+
+        List<ICustomerItem> allItems = new List<ICustomerItem>();
+
+        if (cars != null)
+            allItems.AddRange(cars);
+
+        if (houses != null)
+            allItems.AddRange(houses);
+
+        return allItems;
+    }
+}

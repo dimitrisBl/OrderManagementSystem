@@ -1,6 +1,6 @@
-﻿namespace OrderManagementSystem.Interfaces
+﻿namespace OrderManagementSystem.Interfaces;
+
+public interface ILocalDbService
 {
-    interface ILocalDbService
-    {
-    }
+   
 }

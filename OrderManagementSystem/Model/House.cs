@@ -1,27 +1,44 @@
-﻿
+﻿namespace OrderManagementSystem.Model;
+
 using SQLite;
 using ColumnAttribute = SQLite.ColumnAttribute;
 using TableAttribute = SQLite.TableAttribute;
 
-namespace OrderManagementSystem.Model;
+using System.Diagnostics.CodeAnalysis;
+using System.ComponentModel.DataAnnotations.Schema;
 
 using OrderManagementSystem.Interfaces;
-
+using System.Threading.Tasks;
+using OrderManagementSystem.Service;
 
 [Table("HOUSES")]
-public class House : IEntity
+public class House : IEntity, ICustomerItem
 {
+    [AllowNull]
     private int _id;
-    private string _floor;
+
+    [AllowNull]
+    private int _customerId;
+
+    [AllowNull]
+    private int _floor;
+
+    [AllowNull]
     private string _remarks;
+
+    [AllowNull]
     private string _address;
+
+    [AllowNull]
     private double _squareMeters;
 
-    public House(string floor, string remarsk,string address, string addressRemarks, double squareMeters)
-    {
-        _floor = floor; _remarks = remarsk;_address = address; _squareMeters = squareMeters;
-    }
+    public House() {}
 
+    public House(int customerId, int floor, string remarks,string address, string addressRemarks, double squareMeters)
+    {
+        _customerId = customerId; _floor = floor;
+        _remarks = remarks; _address = address; _squareMeters = squareMeters;
+    }
 
     [PrimaryKey]
     [AutoIncrement]
@@ -29,8 +46,13 @@ public class House : IEntity
     public int Id
     { get { return _id; } set { _id = value; } }
 
+    [ForeignKey(nameof(Customer))]
+    [Column("CUSTOMER_ID")]
+    public int CustomerId
+    { get { return _customerId; } set { _customerId = value; } }
+
     [Column("FLOOR")]
-    public string Floor
+    public int Floor
     { get { return _floor; } set { _floor = value; } }
 
     [Column("REMARKS")]
@@ -45,4 +67,15 @@ public class House : IEntity
     public double SquareMeters
     {  get { return _squareMeters; } set { _squareMeters = value; } }
 
+    [Ignore]
+    public string Image 
+    { get => "house.png"; }
+
+
+    public async Task Add() => 
+        await DatabaseInitializer.HousesService.AddItem(this);
+    public async Task Remove() => 
+        await DatabaseInitializer.HousesService.RemoveItem(this);
+    public async Task Update() => 
+        await DatabaseInitializer.HousesService.UpdateItem(this);
 }

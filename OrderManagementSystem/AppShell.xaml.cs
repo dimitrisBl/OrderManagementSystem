@@ -8,7 +8,7 @@ namespace OrderManagementSystem
         {
             InitializeComponent();
             Routing.RegisterRoute(nameof(AddCustomerPage), typeof(AddCustomerPage));
-            Routing.RegisterRoute(nameof(CustomerHousePage), typeof(CustomerHousePage));
+            Routing.RegisterRoute(nameof(CustomerItemsPage), typeof(CustomerItemsPage));
         }
     }
 }

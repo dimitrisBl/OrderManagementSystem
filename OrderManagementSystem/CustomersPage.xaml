@@ -22,29 +22,35 @@
                             </SwipeItems>
                         </SwipeView.RightItems>
 
-                        <Border Padding="15" Margin="10" BackgroundColor="White">
-
-                            <Border.GestureRecognizers >
-                                <TapGestureRecognizer Command="{Binding Source={RelativeSource 
-                                 AncestorType={x:Type viewModel:CustomersViewModel}},Path=NagivationToEditCommand}" CommandParameter="{Binding .}" />
-                            </Border.GestureRecognizers>
-
-                            <HorizontalStackLayout Spacing="15" VerticalOptions="Center">
-
-                                <Image Source="user.png" WidthRequest="40" HeightRequest="40" Aspect="AspectFit" />
-
-                                <VerticalStackLayout x:DataType="model:Customer">
-                                    <Label Text="{Binding Name}" FontSize="16" TextColor="DarkGray" />
-                                    <Label Text="{Binding LastName}" FontAttributes="Bold" FontSize="18" TextColor="Black" />
-                                </VerticalStackLayout>
+                        <Border Padding="15" BackgroundColor="White">
+                                                         
+                                <Border.GestureRecognizers >
+                                    <TapGestureRecognizer Command="{Binding Source={RelativeSource 
+                                    AncestorType={x:Type viewModel:CustomersViewModel}},Path=NagivationToEditCommand}" CommandParameter="{Binding .}" />
+                                </Border.GestureRecognizers>
 
 
-                                <ImageButton Source="house.png" WidthRequest="40" HeightRequest="40"  
-                                             Aspect="AspectFit" HorizontalOptions="End"  VerticalOptions="Center" CommandParameter="{Binding .}"
-                                             Command="{Binding Source={RelativeSource AncestorType={x:Type viewModel:CustomersViewModel}}, Path=NavigationToCustomerHouseCommand}"/>
+                            <Grid ColumnDefinitions="Auto,*,Auto,Auto" VerticalOptions="Center" ColumnSpacing="25">
 
-                            </HorizontalStackLayout>
+                                    <Image Source="user.png" WidthRequest="40" HeightRequest="40" Aspect="AspectFit" Grid.Column="0"/>
 
+                                    <VerticalStackLayout x:DataType="model:Customer"  Grid.Column="1"  >
+                                        <Label Text="{Binding Name}" FontSize="17" TextColor="Black" />
+                                        <Label Text="{Binding LastName}" FontAttributes="Bold" FontSize="17" TextColor="Black" />
+                                    </VerticalStackLayout>
+                             
+
+                                    <VerticalStackLayout x:DataType="model:Customer"  Grid.Column="2">
+                                    <Label Text="Mobile" FontSize="14" TextColor="DarkGray" />
+                                        <Label Text="{Binding Mobile}" FontAttributes="Bold" FontSize="18" TextColor="Black" />
+                                    </VerticalStackLayout>
+
+                                <ImageButton Source="data.png" WidthRequest="35" HeightRequest="40"  Grid.Column="3"  Aspect="AspectFit" 
+                                             CommandParameter="{Binding .}" Command="{Binding Source={RelativeSource AncestorType={x:Type viewModel:CustomersViewModel}}, Path=NavigationToCustomerItemsCommand}"/>
+                                        
+                            </Grid>
+                           
+                                
                         </Border>
 
                     </SwipeView>
@@ -53,7 +59,7 @@
             </CollectionView.ItemTemplate>
         </CollectionView>
 
-        <Button x:Name="AddCustomerButton" Text="Add New.." Command="{Binding NagivationToAddCommand}" />
+        <Button x:Name="AddCustomerButton" Text="Add New.." Command="{Binding NagivationToAddCommand}" Margin="0,5,0,0"/>
 
     </VerticalStackLayout>
 
