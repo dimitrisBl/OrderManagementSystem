@@ -10,8 +10,10 @@ using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using OrderManagementSystem.Service;
 
+
+
 [Table("CARS")]
-public class Car : IEntity, ICustomerItem
+public class Car : ICustomerItem
 {
     [AllowNull]
     private int _id;
@@ -25,7 +27,13 @@ public class Car : IEntity, ICustomerItem
     [AllowNull]
     private string _brandName;
 
-    public Car() { }
+    // TODO: Extra Properties
+
+    public Car() {}
+
+    public Car(int customerId) {
+        _customerId = customerId;
+    }
 
     public Car(int customerId, string brand, string remarks) {
         _customerId = customerId;
@@ -54,7 +62,6 @@ public class Car : IEntity, ICustomerItem
     [Ignore]
     public string Image
     { get => "car.png"; }
-
 
     public async Task Add() => 
         await DatabaseInitializer.CarsService.AddItem(this);

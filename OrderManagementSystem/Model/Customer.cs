@@ -5,7 +5,6 @@ using ColumnAttribute = SQLite.ColumnAttribute;
 using TableAttribute = SQLite.TableAttribute;
 
 using OrderManagementSystem.Interfaces;
-using OrderManagementSystem.Service;
 using System.Diagnostics.CodeAnalysis;
 
 [Table("CUSTOMERS")]
@@ -40,7 +39,6 @@ public class Customer : IEntity
 
     public Customer(string name, string lastName, string mobile, string city, string address, string email,string remarks, string syncStatus)
     {
-       // _items = new List<object>();
         Name = name; LastName = lastName; Mobile = mobile;
         City = city; Address = address;  Email = email; Remarks = remarks; SyncStatus = syncStatus;
     }

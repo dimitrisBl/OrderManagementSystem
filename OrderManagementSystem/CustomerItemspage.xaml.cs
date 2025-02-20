@@ -4,7 +4,7 @@ using OrderManagementSystem.ViewModel;
 
 public partial class CustomerItemsPage : ContentPage
 {
-
+    
     public CustomerItemsPage(CustomerItemsViewModel viewModel)
 	{
 		InitializeComponent();
@@ -12,8 +12,8 @@ public partial class CustomerItemsPage : ContentPage
     }
 
     protected override async void OnNavigatedTo(NavigatedToEventArgs args)
-	{
-		base.OnNavigatedTo(args);
+    {
+        base.OnNavigatedTo(args);
         await ((CustomerItemsViewModel)BindingContext).LoadCustomerItems();
     }
 

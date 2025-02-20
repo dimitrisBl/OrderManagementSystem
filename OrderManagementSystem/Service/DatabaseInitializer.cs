@@ -7,7 +7,9 @@ using OrderManagementSystem.Model;
 using System.Diagnostics.CodeAnalysis;
 using OrderManagementSystem.Interfaces;
 
-
+/// <summary>
+/// Local Database Manager
+/// </summary>
 public class DatabaseInitializer
 {
     // Local DB Name
@@ -71,4 +73,6 @@ public class DatabaseInitializer
 
         return allItems;
     }
+
+
 }
