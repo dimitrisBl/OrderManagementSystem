@@ -13,46 +13,56 @@ using CommunityToolkit.Mvvm.ComponentModel;
 public partial class CustomerItemsViewModel : ObservableObject
 {
     [AllowNull] // Query Property Binding
-    public Customer Customer { get; set; } = null; 
+    private Customer customer;
 
-    private ObservableCollection<ICustomerItem> customerItems = new();
+    [AllowNull]
+    private ObservableCollection<ICustomerItem> customerItems;
 
-    public CustomerItemsViewModel()  { }
+    public CustomerItemsViewModel(){}
 
     public async Task LoadCustomerItems()
-    {   //// GET Customer Items 
+    {
         CustomerItems = new ObservableCollection<ICustomerItem>
         (await DatabaseInitializer.GetCustomerItems(Customer.Id));
     }
 
+
     [RelayCommand]
-    public async Task AddItem()
+    public async Task NavigationToAddItem()
     {
-            // TODO: Add New Item Page ... 
-            // TODO: Update Item Page  ...
-        ICustomerItem car = new Car(Customer.Id, "OPEL", "KAI GAMW TA AMAKSIA");
-        ICustomerItem house = new House(Customer.Id, 1, "sadasdas", "asdasdasd", "asdasdasdas", 12.5);
-       
-        await DatabaseInitializer.AddItem(car);
-        await DatabaseInitializer.AddItem(house);
-
-        // Update UI
-        CustomerItems.Add(car); 
-        CustomerItems.Add(house); 
-
+        Dictionary<string, object> navigationParams = new Dictionary
+        <string, object>(){{"CustomerID", Customer.Id},{"ItemIsEditing", false}};
+        await Shell.Current.GoToAsync(nameof(CustomerItemPage), navigationParams);
     }
+
+    [RelayCommand]
+    public async Task NavigationToEditItem(ICustomerItem item)
+    {
+        string itemType = item.GetType().ToString();
+        string itemAsJson = CustomerItemSerializer.Serialize(item); 
+
+        Dictionary<string, object> navigationParams = new Dictionary<string, object>()
+        {  {"CustomerID", Customer.Id}, {"ItemIsEditing", true},
+           {"CustomerItemJson", itemAsJson},{"CustomerItemJsonType", itemType}
+        };
+
+        await Shell.Current.GoToAsync(nameof(CustomerItemPage), navigationParams);
+    }
+
 
     [RelayCommand]
     public async Task RemoveItem(ICustomerItem item)
     {
-        if (item != null)
-        {
+        if (item != null) {
             await item.Remove(); // Remove From DB
             CustomerItems.Remove(item); // Update UI
         }
     }
 
-    public ObservableCollection<ICustomerItem> CustomerItems
+    public Customer Customer
+    { get => customer; set => customer = value; }
+
+    public ObservableCollection<ICustomerItem> CustomerItems // Bindable Property
     { get => customerItems; set => SetProperty(ref customerItems, value); }
 
 }

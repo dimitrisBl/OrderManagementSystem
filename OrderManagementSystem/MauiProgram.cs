@@ -36,6 +36,7 @@ namespace OrderManagementSystem
             mauiAppBuilder.Services.AddTransient<CustomersPage>();
             mauiAppBuilder.Services.AddTransient<AddCustomerPage>();
             mauiAppBuilder.Services.AddTransient<CustomerItemsPage>();
+            mauiAppBuilder.Services.AddTransient<CustomerItemPage>();
             return mauiAppBuilder;
         }
 
@@ -43,6 +44,7 @@ namespace OrderManagementSystem
         {
             mauiAppBuilder.Services.AddTransient<CustomersViewModel>();
             mauiAppBuilder.Services.AddTransient<CustomerItemsViewModel>();
+            mauiAppBuilder.Services.AddTransient<CustomerItemViewModel>();
             return mauiAppBuilder;
         }
 

@@ -82,6 +82,9 @@
 	  <MauiXaml Update="AddCustomerPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	  <MauiXaml Update="CustomerItemPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="CustomerItemspage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>

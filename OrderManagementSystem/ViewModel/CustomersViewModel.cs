@@ -1,5 +1,5 @@
 
-﻿namespace OrderManagementSystem.ViewModel;
+namespace OrderManagementSystem.ViewModel;
 
 
 ﻿using System;
@@ -135,6 +135,15 @@ public partial class CustomersViewModel : ObservableObject
     [RelayCommand]
     Task NagivationToAdd() =>
     Shell.Current.GoToAsync(nameof(AddCustomerPage));
+
+
+    [RelayCommand]
+    public async Task NagivationToEdit(Customer customer)
+    {
+        SelectedCustomer = customer; // Store the selected customer
+        await Shell.Current.GoToAsync(nameof(AddCustomerPage), 
+        new Dictionary<string, object>{ { "Customer", SelectedCustomer } });
+    }
 
 
     [RelayCommand]

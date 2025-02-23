@@ -1,7 +1,6 @@
-﻿
-namespace OrderManagementSystem.Interfaces;
+﻿namespace OrderManagementSystem.Interfaces;
 
-public interface ICustomerItem
+public interface ICustomerItem : IEntity
 {
     int CustomerId { get; set; }
     string  Image { get; }
