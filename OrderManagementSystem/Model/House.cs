@@ -66,12 +66,14 @@ public class House : IEntity, ICustomerItem
     [Column("SQUAREMETERS")]
     public double SquareMeters
     {  get { return _squareMeters; } set { _squareMeters = value; } }
-
+    // Sync status (to track sync state with MySQL)
+    [Column("SYNC_STATUS")]
+    public string SyncStatus { get; set; } = "Pending";  // Possible values: "Pending", "Synced"
     [Ignore]
     public string Image 
     { get => "house.png"; }
 
-
+    public string SyncAction { get; set; } // New field to store action (INSERT, UPDATE, DELETE)
     public async Task Add() => 
         await DatabaseInitializer.HousesService.AddItem(this);
     public async Task Remove() => 

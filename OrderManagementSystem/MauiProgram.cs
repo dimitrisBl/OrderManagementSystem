@@ -52,7 +52,8 @@ namespace OrderManagementSystem
 
             // Register LocalDbService for all generic types
             mauiAppBuilder.Services.AddSingleton(typeof(LocalDbService<>));
-
+            // Register the BackgroundSyncService as a hosted service.
+            mauiAppBuilder.Services.AddHostedService<BackgroundSyncService>();
             // Register SyncService<T> with HttpClient
             mauiAppBuilder.Services.AddHttpClient<SyncService<Customer>>(client =>
             {

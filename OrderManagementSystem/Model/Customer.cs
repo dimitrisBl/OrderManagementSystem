@@ -82,4 +82,6 @@ public class Customer : IEntity
     // Sync status (to track sync state with MySQL)
     [Column("SYNC_STATUS")]
     public string SyncStatus { get; set; } = "Pending";  // Possible values: "Pending", "Synced"
+    public string SyncAction { get; set; } // New field to store action (INSERT, UPDATE, DELETE)
+
 }

@@ -31,12 +31,23 @@ public partial class CustomersViewModel : ObservableObject
     private ObservableCollection<Customer> customers = new();
 
 
-    public CustomersViewModel(CustomerValidationService validation,SyncService<Customer> sync)
+    public CustomersViewModel(CustomerValidationService validation, SyncService<Customer> sync)
     {
         dbservice = DatabaseInitializer.CustomersService;
         syncService = sync;
         validation.InitializeValidationRules(Name, LastName, Mobile, City, Address, Email);
+
+        // Listen for internet connectivity changes
+        Connectivity.ConnectivityChanged += async (sender, args) =>
+        {
+            if (args.NetworkAccess == NetworkAccess.Internet)
+            {
+                Debug.WriteLine("Internet available. Processing sync queue...");
+                await ProcessQueueAsync();
+            }
+        };
     }
+
 
     public async Task LoadCustomersAsync()
     {
@@ -69,26 +80,23 @@ public partial class CustomersViewModel : ObservableObject
             SelectedCustomer.Remarks = Remarks;
             customer = SelectedCustomer;
             await dbservice.UpdateItem(customer);
+            await QueueSyncAsync(customer, "UPDATE");
         }
         else
         {
             // Add New Customer
             customer = new Customer(
-            Name.Value, LastName.Value, Mobile.Value, City.Value,
-            Address.Value, Email.Value, Remarks, "Pending");
+                Name.Value, LastName.Value, Mobile.Value, City.Value,
+                Address.Value, Email.Value, Remarks, "Pending");
+
             await dbservice.AddItem(customer);
+            await QueueSyncAsync(customer, "INSERT");
         }
-
+        // Sync after save
+        await ProcessQueueAsync();
         await Shell.Current.GoToAsync("..");
-
-        // Sync only the saved customer
-        if (customer != null)
-        {
-            customer.SyncStatus = "Synced"; // Assign after saving
-            await SyncDataAsync(customer, IsEditing ? "UPDATE" : "INSERT");
-        }
-
     }
+
 
 
     public async Task SyncDataAsync(Customer customer,string action)
@@ -127,10 +135,57 @@ public partial class CustomersViewModel : ObservableObject
     public async Task DeleteCustomer(Customer customer)
     {
         if (customer == null) return;
-        await dbservice.RemoveItem(customer);
-        await syncService.SyncSingleEntityAsync(customer, "DELETE", customer.Id);
-        Customers.Remove(customer);
+
+        await QueueSyncAsync(customer, "DELETE"); // Queue deletion
+        Customers.Remove(customer); // Remove from UI
+
+        await dbservice.RemoveItem(customer); // Remove from local DB
     }
+
+    private async Task QueueSyncAsync(Customer customer, string action)
+    {
+        if (customer == null) return;
+
+        customer.SyncStatus = "Pending"; // Mark as pending for sync
+        customer.SyncAction = action; // Store the sync action (INSERT, UPDATE, DELETE)
+        await dbservice.UpdateItem(customer); // Save the change locally
+    }
+    public async Task ProcessQueueAsync()
+    {
+        if (Connectivity.Current.NetworkAccess != NetworkAccess.Internet)
+        {
+            Debug.WriteLine("No internet connection. Will retry later.");
+            return;
+        }
+
+        var pendingCustomers = await dbservice.GetPendingSyncItems();
+
+        if (!pendingCustomers.Any())
+        {
+            Debug.WriteLine("No pending customers to sync.");
+            return;
+        }
+
+        foreach (var customer in pendingCustomers)
+        {
+            Debug.WriteLine($"Syncing customer {customer.Id} with action {customer.SyncAction}");
+            bool success = await syncService.SyncSingleEntityAsync(customer, customer.SyncAction, customer.Id);
+
+            if (success)
+            {
+                customer.SyncStatus = "Synced";
+                await dbservice.UpdateItem(customer);
+                Debug.WriteLine($"Successfully synced customer {customer.Id}");
+            }
+            else
+            {
+                Debug.WriteLine($"Failed to sync customer {customer.Id}");
+            }
+        }
+    }
+
+
+
 
     [RelayCommand]
     Task NagivationToAdd() =>
@@ -151,6 +206,15 @@ public partial class CustomersViewModel : ObservableObject
         return Name.Validate() & LastName.Validate() & Mobile.Validate()
                & City.Validate() & Address.Validate() & Email.Validate();
     }
+
+    [RelayCommand]
+    public async Task NagivationToEdit(Customer customer)
+    {
+        SelectedCustomer = customer; // Store the selected customer
+        await Shell.Current.GoToAsync(nameof(AddCustomerPage),
+        new Dictionary<string, object> { { "Customer", SelectedCustomer } });
+    }
+
 
 
     #region "Public Properties"

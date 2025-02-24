@@ -57,6 +57,10 @@ public class LocalDbService<T> : ILocalDbService where T : class, IEntity, new()
             Debug.Print($"Error updating item: {ex.Message}");
         }
     }
+    public async Task<List<T>> GetPendingSyncItems()
+    {
+        return await _connection.Table<T>().Where(x => x.SyncStatus == "Pending").ToListAsync();
+    }
     public async Task<List<T>> GetFiltered(string whereStatement)
     {
         var tableAttribute = Attribute.GetCustomAttribute(typeof(T), typeof(TableAttribute)) as TableAttribute;

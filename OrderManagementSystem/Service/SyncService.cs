@@ -13,27 +13,26 @@ namespace OrderManagementSystem.Service
         {
             _httpClient = httpClient;
         }
-
-        public async Task<bool> SyncSingleEntityAsync(T entity,string action,int? id=null)
+        public async Task<bool> SyncSingleEntityAsync(T entity, string action, int? id = null)
         {
             try
             {
                 HttpResponseMessage response = new HttpResponseMessage();
-                if (action == "UPDATE") 
+
+                if (action == "UPDATE")
                 {
-                    response= await _httpClient.PutAsJsonAsync($"/{typeof(T).Name.ToLower()}s", entity); 
+                    response = await _httpClient.PutAsJsonAsync($"/{typeof(T).Name.ToLower()}s", entity);
                 }
-                else  if(action == "INSERT")
+                else if (action == "INSERT")
                 {
-                    response=await _httpClient.PostAsJsonAsync($"/{typeof(T).Name.ToLower()}s", entity);
+                    response = await _httpClient.PostAsJsonAsync($"/{typeof(T).Name.ToLower()}s", entity);
                 }
                 else if (action == "DELETE")
                 {
-                    response = await _httpClient.DeleteAsync($"/{typeof(T).Name.ToLower()}s?id="+ id);
+                    response = await _httpClient.DeleteAsync($"/{typeof(T).Name.ToLower()}s?id=" + id);
                 }
-                Debug.WriteLine($"Response Status Code: {response.StatusCode}");
-                Debug.WriteLine($"Response Reason Phrase: {response.ReasonPhrase}");
 
+                Debug.WriteLine($"Response Status Code: {response.StatusCode}");
                 return response.IsSuccessStatusCode;
             }
             catch (Exception ex)
@@ -42,5 +41,6 @@ namespace OrderManagementSystem.Service
                 return false;
             }
         }
+
     }
 }
