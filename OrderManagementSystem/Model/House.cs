@@ -10,7 +10,6 @@ using System.ComponentModel.DataAnnotations.Schema;
 using OrderManagementSystem.Interfaces;
 using System.Threading.Tasks;
 using OrderManagementSystem.Service;
-using System.Text.Json;
 
 [Table("HOUSES")]
 public class House : ICustomerItem
@@ -36,7 +35,7 @@ public class House : ICustomerItem
     public House() {}
 
     public House(int customerId) {
-        _customerId = customerId; 
+        _customerId = customerId;
     }
 
     public House(int customerId, int floor, string remarks,string address, string addressRemarks, double squareMeters) {

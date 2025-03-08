@@ -34,15 +34,18 @@ namespace OrderManagementSystem
         {
             mauiAppBuilder.Services.AddSingleton<MainPage>();
             mauiAppBuilder.Services.AddTransient<CustomersPage>();
+            mauiAppBuilder.Services.AddTransient<EmployeesPage>();
             mauiAppBuilder.Services.AddTransient<AddCustomerPage>();
             mauiAppBuilder.Services.AddTransient<CustomerItemsPage>();
             mauiAppBuilder.Services.AddTransient<CustomerItemPage>();
+            mauiAppBuilder.Services.AddTransient<EmployeeDetailsPage>();
             return mauiAppBuilder;
         }
 
         private static MauiAppBuilder RegisterViewModels(this MauiAppBuilder mauiAppBuilder)
         {
             mauiAppBuilder.Services.AddTransient<CustomersViewModel>();
+            mauiAppBuilder.Services.AddTransient<EmployeesViewModel>();
             mauiAppBuilder.Services.AddTransient<CustomerItemsViewModel>();
             mauiAppBuilder.Services.AddTransient<CustomerItemViewModel>();
             return mauiAppBuilder;
@@ -64,7 +67,7 @@ namespace OrderManagementSystem
             // Add SyncService<T> as a transient service (short-lived instances)
             mauiAppBuilder.Services.AddTransient(typeof(SyncService<>));
 
-            mauiAppBuilder.Services.AddSingleton<CustomerValidationService>();
+            mauiAppBuilder.Services.AddSingleton<ValidationService>();
 
 
             return mauiAppBuilder;

@@ -20,7 +20,13 @@
             Icon="dotnet_bot.png"
             ContentTemplate="{DataTemplate local:CustomersPage}"
             Route="CustomersPage" />
-        
+
+    <ShellContent
+        Title="Employees"
+        Icon="dotnet_bot.png"
+        ContentTemplate="{DataTemplate local:EmployeesPage}"
+        Route="EmployeesPage" />
+
     </FlyoutItem>
 
 </Shell>

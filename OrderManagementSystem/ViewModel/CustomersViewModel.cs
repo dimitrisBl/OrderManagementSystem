@@ -31,11 +31,11 @@ public partial class CustomersViewModel : ObservableObject
     private ObservableCollection<Customer> customers = new();
 
 
-    public CustomersViewModel(CustomerValidationService validation,SyncService<Customer> sync)
+    public CustomersViewModel(ValidationService validation,SyncService<Customer> sync)
     {
         dbservice = DatabaseInitializer.CustomersService;
         syncService = sync;
-        validation.InitializeValidationRules(Name, LastName, Mobile, City, Address, Email);
+        validation.CustomerValidationRules(Name, LastName, Mobile, City, Address, Email);
     }
 
     public async Task LoadCustomersAsync()
@@ -72,10 +72,12 @@ public partial class CustomersViewModel : ObservableObject
         }
         else
         {
+            customer = (Customer)PersonFactory.GetPerson(PersonType.CUSTOMER);
+            customer.Name= Name.Value; customer.LastName = LastName.Value;
+            customer.Mobile = Mobile.Value; customer.City = City.Value;
+            customer.Address = Address.Value; customer.Email = Email.Value;
+            customer.Remarks = Remarks; customer.SyncStatus = "Pending";
             // Add New Customer
-            customer = new Customer(
-            Name.Value, LastName.Value, Mobile.Value, City.Value,
-            Address.Value, Email.Value, Remarks, "Pending");
             await dbservice.AddItem(customer);
         }
 

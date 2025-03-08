@@ -10,13 +10,12 @@ public partial class CustomerItemPage : ContentPage
 		InitializeComponent();
 		BindingContext = viewModel;
 	}
-
-    protected override async void OnNavigatedTo(NavigatedToEventArgs args)
+    protected override void OnAppearing()
     {
-        base.OnNavigatedTo(args);
+        base.OnAppearing();
 
         ((CustomerItemViewModel)BindingContext).
-            Initialize(CustomerItemsTypesPicker, ItemFieldsScrollView);             
+        Initialize(CustomerItemsTypesPicker, ItemFieldsScrollView);
     }
 
 }

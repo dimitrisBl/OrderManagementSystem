@@ -21,6 +21,7 @@ public class DatabaseInitializer
     private static readonly LocalDbService<Car> _carsService = new();
     private static readonly LocalDbService<House> _housesService = new();
     private static readonly LocalDbService<Customer> _customersService = new();
+    private static readonly LocalDbService<Employee> _employeesService = new();
 
     public  static  SQLiteAsyncConnection Connection
     {
@@ -42,6 +43,7 @@ public class DatabaseInitializer
             await Connection.CreateTableAsync<Car>();
             await Connection.CreateTableAsync<House>();
             await Connection.CreateTableAsync<Customer>();
+            await Connection.CreateTableAsync<Employee>();
         }
         catch (Exception ex)
         {
@@ -52,6 +54,7 @@ public class DatabaseInitializer
     public static LocalDbService<Car> CarsService => _carsService;
     public static LocalDbService<House> HousesService => _housesService;
     public static LocalDbService<Customer> CustomersService => _customersService;
+    public static LocalDbService<Employee> EmployeesService => _employeesService;
 
     public static async Task AddItem(ICustomerItem item) => await item.Add();
     public static async Task RemoveItem(ICustomerItem item) => await item.Remove();
