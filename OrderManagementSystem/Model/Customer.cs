@@ -36,7 +36,7 @@ public class Customer : IPerson
     private string _remarks;
 
     // Public parameterless constructor
-    public Customer() { }
+    public Customer() {}
 
     public Customer(string name, string lastName, string mobile, string city, string address, string email,string remarks, string syncStatus)
     {

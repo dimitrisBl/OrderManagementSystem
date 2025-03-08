@@ -51,7 +51,7 @@ public partial class CustomerItemViewModel : ObservableObject, IQueryAttributabl
             string customerItemJson = (string)query["CustomerItemJson"];
             string customerItemJsonType = (string)query["CustomerItemJsonType"];
             // Deserialize the ICustomerItem object that comes for editing
-            customerItem = CustomerItemSerializer.Deserialize(customerItemJson, customerItemJsonType);
+            customerItem = (ICustomerItem)EntitySerializer.Deserialize(customerItemJson, customerItemJsonType);
         }
     }
 

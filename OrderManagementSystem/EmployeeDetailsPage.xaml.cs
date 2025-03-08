@@ -1,6 +1,6 @@
-using OrderManagementSystem.ViewModel;
-
 namespace OrderManagementSystem;
+
+using OrderManagementSystem.ViewModel;
 
 public partial class EmployeeDetailsPage : ContentPage
 {
@@ -24,14 +24,6 @@ public partial class EmployeeDetailsPage : ContentPage
 
         if (viewModel.EmployeeIsEditing)
             SalaryMethodPicker.SelectedItem = viewModel.Employee.SalaryMethod;
-
-        //((EmployeesViewModel)BindingContext).InitializeDetailsPage(this);
     }
 
-    //protected override void OnNavigatingFrom(NavigatingFromEventArgs args)
-    //{
-    //    base.OnNavigatingFrom(args);
-    //    ((EmployeesViewModel)BindingContext).InitializeDetailsPage(this);
-
-    //}
 }

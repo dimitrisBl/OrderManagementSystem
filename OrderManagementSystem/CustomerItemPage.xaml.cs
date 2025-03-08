@@ -17,4 +17,5 @@ public partial class CustomerItemPage : ContentPage
         ((CustomerItemViewModel)BindingContext).
         Initialize(CustomerItemsTypesPicker, ItemFieldsScrollView);
     }
+
 }

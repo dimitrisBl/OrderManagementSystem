@@ -6,17 +6,14 @@ public static class PersonFactory
 {
     public static IPerson GetPerson(PersonType type)
     {
-        IPerson person = null;
-
         switch (type){
             case PersonType.CUSTOMER:
-                person = new Customer(); break;
+                return new Customer();
             case PersonType.EMPLOYEE:
-                person = new Employee(); break;
-        }
-        return person;
+                return new Employee();
+        } 
+        return null;
     }
-
 }
 
 

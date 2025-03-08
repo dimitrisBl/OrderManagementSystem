@@ -36,9 +36,9 @@ public partial class EmployeesViewModel : ObservableObject, IQueryAttributable
     [AllowNull]
     private readonly List<string> employeeSalaryMethods;
 
-
     public EmployeesViewModel(ValidationService validation) {
-        employee = new Employee(); employeeIsEditing = false;
+        employeeIsEditing = false;
+        employee = (Employee)PersonFactory.GetPerson(PersonType.EMPLOYEE);
         employeeSalaryMethods = EmployeeSalaryMethod.GetSalaryMethodsNames();
         validation.EmployeeValidationRules(Name, lastName, mobile, email, salary);
     }

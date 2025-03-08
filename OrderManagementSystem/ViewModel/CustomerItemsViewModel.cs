@@ -39,7 +39,7 @@ public partial class CustomerItemsViewModel : ObservableObject
     public async Task NavigationToEditItem(ICustomerItem item)
     {
         string itemType = item.GetType().ToString();
-        string itemAsJson = CustomerItemSerializer.Serialize(item); 
+        string itemAsJson = EntitySerializer.Serialize(item);
 
         Dictionary<string, object> navigationParams = new Dictionary<string, object>()
         {  {"CustomerID", Customer.Id}, {"ItemIsEditing", true},
