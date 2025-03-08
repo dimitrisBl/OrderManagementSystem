@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="OrderManagementSystem.EmployeeDetailsPage"
+             xmlns:viewmodel="clr-namespace:OrderManagementSystem.ViewModel"  
+             xmlns:validation="clr-namespace:OrderManagementSystem.Validation"
+             x:DataType="viewmodel:EmployeesViewModel"
+             Title="EmployeeDetailsPage">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <ScrollView>
+            <VerticalStackLayout Padding="20" Spacing="15" VerticalOptions="FillAndExpand">
+
+                <!-- Name Entry -->
+                <VerticalStackLayout>
+                    <Entry Text="{Binding Name.Value}" Placeholder="Enter Name" x:Name="Name"/>
+                    <Label Text="{Binding Name.ErrorMessage}" TextColor="Red" 
+                   IsVisible="{Binding Name.IsValid, Converter={StaticResource InverseBoolConverter}}" />
+                </VerticalStackLayout>
+
+                <!-- LastName Entry -->
+                <VerticalStackLayout>
+                    <Entry Text="{Binding LastName.Value}" Placeholder="Enter LastName" x:Name="LastName"/>
+                    <Label Text="{Binding LastName.ErrorMessage}" TextColor="Red" 
+                   IsVisible="{Binding LastName.IsValid, Converter={StaticResource InverseBoolConverter}}" />
+                </VerticalStackLayout>
+
+                <!-- Mobile Entry -->
+                <VerticalStackLayout>
+                    <Entry Text="{Binding Mobile.Value}" Placeholder="Enter Mobile" Keyboard="Telephone" x:Name="Mobile"/>
+                    <Label Text="{Binding Mobile.ErrorMessage}" TextColor="Red" 
+                   IsVisible="{Binding Mobile.IsValid, Converter={StaticResource InverseBoolConverter}}" />
+                </VerticalStackLayout>
+
+                <!-- Email Entry -->
+                <VerticalStackLayout>
+                    <Entry Text="{Binding Email.Value}" Placeholder="Enter Email" Keyboard="Email" x:Name="Email"/>
+                    <Label Text="{Binding Email.ErrorMessage}" TextColor="Red" 
+                      IsVisible="{Binding Email.IsValid, Converter={StaticResource InverseBoolConverter}}" />
+                </VerticalStackLayout>
+
+                <!-- Salary Entry -->
+                <VerticalStackLayout>
+                    <Entry Text="{Binding Salary.Value}" Placeholder="Enter Salary" Keyboard="Numeric" x:Name="Salary"/>
+                    <Label Text="{Binding Salary.ErrorMessage}" TextColor="Red" 
+                      IsVisible="{Binding Salary.IsValid, Converter={StaticResource InverseBoolConverter}}" />
+                </VerticalStackLayout>
+
+                <!-- Salary Method -->
+                <VerticalStackLayout>
+                    <Picker x:Name="SalaryMethodPicker" Title ="Choose salary method" 
+                      ItemsSource="{Binding EmployeeSalaryMethods}" SelectedItem="{Binding SalaryMethod, Mode=TwoWay}"/>
+                </VerticalStackLayout>
+
+                <!-- Remarks Entry -->
+                <VerticalStackLayout>
+                    <Entry x:Name="Remarks" Placeholder="Enter Remarks" Text="{Binding Remarks}" />
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+
+        </ScrollView>
+        
+        <!--Add New Item Button at the bottom -->
+        <Button Grid.Row="1" Text="Save" WidthRequest="350"  TextColor="White"
+                 Command="{Binding SaveEmployeeCommand}" BackgroundColor="RoyalBlue" HorizontalOptions="FillAndExpand"/>
+
+    </Grid>
+
+</ContentPage>

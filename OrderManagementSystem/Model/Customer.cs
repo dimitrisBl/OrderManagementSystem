@@ -4,11 +4,12 @@ using SQLite;
 using ColumnAttribute = SQLite.ColumnAttribute;
 using TableAttribute = SQLite.TableAttribute;
 
+using OrderManagementSystem.Service;
 using OrderManagementSystem.Interfaces;
 using System.Diagnostics.CodeAnalysis;
 
 [Table("CUSTOMERS")]
-public class Customer : IEntity
+public class Customer : IPerson
 {
     [AllowNull]
     private int _id;
@@ -80,4 +81,11 @@ public class Customer : IEntity
     // Sync status (to track sync state with MySQL)
     [Column("SYNC_STATUS")]
     public string SyncStatus { get; set; } = "Pending";  // Possible values: "Pending", "Synced"
+
+    public async Task Add() =>
+        await DatabaseInitializer.CustomersService.AddItem(this);
+    public async Task Remove() =>
+        await DatabaseInitializer.CustomersService.RemoveItem(this);
+    public async Task Update() =>
+        await DatabaseInitializer.CustomersService.UpdateItem(this);
 }

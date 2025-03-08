@@ -31,11 +31,11 @@ public partial class CustomersViewModel : ObservableObject
     private ObservableCollection<Customer> customers = new();
 
 
-    public CustomersViewModel(CustomerValidationService validation,SyncService<Customer> sync)
+    public CustomersViewModel(ValidationService validation,SyncService<Customer> sync)
     {
         dbservice = DatabaseInitializer.CustomersService;
         syncService = sync;
-        validation.InitializeValidationRules(Name, LastName, Mobile, City, Address, Email);
+        validation.CustomerValidationRules(Name, LastName, Mobile, City, Address, Email);
     }
 
     public async Task LoadCustomersAsync()

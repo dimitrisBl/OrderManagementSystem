@@ -1,8 +1,6 @@
 ﻿namespace OrderManagementSystem.Model;
 
-
 using OrderManagementSystem.Interfaces;
-
 
 public static class CustomerItemFactory
 {

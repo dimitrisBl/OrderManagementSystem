@@ -32,7 +32,6 @@
         <Button Grid.Row="2" Text="Save" WidthRequest="350"  TextColor="White" 
               x:DataType="viewModel:CustomerItemViewModel" Command="{Binding SaveItemCommand}" BackgroundColor="RoyalBlue" />
 
-
     </Grid>
 
 

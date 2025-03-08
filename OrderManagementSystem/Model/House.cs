@@ -10,7 +10,6 @@ using System.ComponentModel.DataAnnotations.Schema;
 using OrderManagementSystem.Interfaces;
 using System.Threading.Tasks;
 using OrderManagementSystem.Service;
-using System.Text.Json;
 
 [Table("HOUSES")]
 public class House : ICustomerItem

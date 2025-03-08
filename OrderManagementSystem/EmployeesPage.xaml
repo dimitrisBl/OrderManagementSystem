@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="OrderManagementSystem.EmployeesPage"
+             xmlns:model="clr-namespace:OrderManagementSystem.Interfaces"
+             xmlns:viewModel="clr-namespace:OrderManagementSystem.ViewModel"
+             Title="EmployeesPage">
+
+
+    <Grid RowDefinitions="*,Auto">
+        
+        <ScrollView  Grid.Row="0" Margin="20">
+            <StackLayout x:DataType="viewModel:EmployeesViewModel" BindableLayout.ItemsSource="{Binding Employees}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate>
+                        <Border Padding="15" Margin="5" BackgroundColor="White">
+
+                            <Border.GestureRecognizers>
+                                <!-- Tap Employee entry to Nagivage for Edit -->
+                                <TapGestureRecognizer x:DataType="model:IPerson" Command="{Binding NavigationToEditEmployeeCommand, 
+                                        Source={RelativeSource AncestorType={x:Type viewModel:EmployeesViewModel}}}" CommandParameter="{Binding .}" />
+                            </Border.GestureRecognizers>
+
+                            <Grid ColumnDefinitions="Auto,*,Auto,Auto" VerticalOptions="Center" ColumnSpacing="15">
+
+                                <Image Source="user.png" WidthRequest="40" HeightRequest="40" Aspect="AspectFit" Grid.Column="0"/>
+
+                                <VerticalStackLayout x:DataType="model:IPerson"  Grid.Column="1"  >
+                                    <Label Text="{Binding Name}" FontSize="17" TextColor="Black" />
+                                    <Label Text="{Binding LastName}" FontAttributes="Bold" FontSize="17" TextColor="Black" />
+                                </VerticalStackLayout>
+
+                                <VerticalStackLayout x:DataType="model:IPerson"  Grid.Column="2">
+                                    <Label Text="Mobile" FontSize="14" TextColor="DarkGray" />
+                                    <Label Text="{Binding Mobile}" FontAttributes="Bold" FontSize="18" TextColor="Black" />
+                                </VerticalStackLayout>
+
+                                <VerticalStackLayout x:DataType="model:IPerson"   Grid.Column="3">
+                                    <Button Text="Delete" Command="{Binding DeleteEmployeeCommand, 
+                                            Source={RelativeSource AncestorType={x:Type viewModel:EmployeesViewModel}}}"
+                                    CommandParameter="{Binding .}" BackgroundColor="RoyalBlue" TextColor="White" Padding="10,5" />
+                                </VerticalStackLayout>
+
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </StackLayout>
+        </ScrollView>
+
+        <!--Add New Item Button at the bottom -->
+        <Button Grid.Row="1" Text="Add New .." WidthRequest="350"  TextColor="White"
+          x:DataType="viewModel:EmployeesViewModel" Command="{Binding NavigationToAddEmployeeCommand}" BackgroundColor="RoyalBlue" />
+        
+    </Grid>
+
+
+
+
+
+
+
+</ContentPage>
