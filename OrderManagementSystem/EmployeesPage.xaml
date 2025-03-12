@@ -13,7 +13,7 @@
             <CollectionView.ItemTemplate  x:DataType="model:Employee">
                 <DataTemplate>
 
-                    <Border Padding="15" Margin="5" BackgroundColor="{StaticResource White}" InputTransparent="False">
+                    <Border Padding="15" BackgroundColor="{StaticResource White}" InputTransparent="False">
 
                         <Border.GestureRecognizers>
                             <TapGestureRecognizer  Command="{Binding Path=BindingContext.NavigationToEditEmployeeCommand, 
@@ -22,7 +22,7 @@
 
                         <Grid ColumnDefinitions="Auto,*,Auto,Auto" VerticalOptions="Center" ColumnSpacing="15">
 
-                            <Image Source="user.png" WidthRequest="40" HeightRequest="40"  Aspect="AspectFit" Grid.Column="0"/>
+                            <Image Source="user.png" WidthRequest="40" HeightRequest="40" Aspect="AspectFit" Grid.Column="0"/>
 
                             <VerticalStackLayout Grid.Column="1">
                                 <Label  x:DataType="model:Employee" Text="{Binding Name}" FontSize="17" TextColor="{StaticResource Black}" />
@@ -30,15 +30,13 @@
                             </VerticalStackLayout>
 
                             <VerticalStackLayout Grid.Column="2">
-                                <Label Text="Mobile" FontSize="14" TextColor="{StaticResource Gray400}" />
-                                <Label x:DataType="model:Employee" Text="{Binding Mobile}"  FontSize="18" TextColor="{StaticResource Black}" />
+                                <Label Text="Mobile" FontSize="15" TextColor="{StaticResource Gray400}" />
+                                <Label x:DataType="model:Employee" Text="{Binding Mobile}" FontAttributes="Bold" FontSize="18" TextColor="{StaticResource Black}" />
                             </VerticalStackLayout>
 
-                            <VerticalStackLayout Grid.Column="3">
-                                <Button Text="Delete" Command="{Binding Path=BindingContext.DeleteEmployeeCommand, 
+                            <Button Text="Delete" Padding="10,5" Command="{Binding Path=BindingContext.DeleteEmployeeCommand, 
                                     Source={RelativeSource AncestorType={x:Type ContentPage}}}" CommandParameter="{Binding .}"                            
-                                BackgroundColor="{StaticResource Primary}" TextColor="{StaticResource White}" Padding="10,5" />
-                            </VerticalStackLayout>
+                            BackgroundColor="{StaticResource Primary}" TextColor="{StaticResource White}" Grid.Column="3" />
 
                         </Grid>
 
