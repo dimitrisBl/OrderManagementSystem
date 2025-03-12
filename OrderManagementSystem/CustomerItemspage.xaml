@@ -8,44 +8,43 @@
 
     <Grid RowDefinitions="*,Auto">
         
-        <ScrollView  Grid.Row="0" Margin="20">
-            <StackLayout x:DataType="viewModel:CustomerItemsViewModel" BindableLayout.ItemsSource="{Binding CustomerItems}">
-                <BindableLayout.ItemTemplate>
-                    <DataTemplate>
+        <CollectionView Grid.Row="0" Margin="10" ItemsSource="{Binding Path=BindingContext.CustomerItems,Source={RelativeSource AncestorType={x:Type ContentPage}}}" SelectionMode="Single" >
+            <CollectionView.ItemTemplate x:DataType="model:ICustomerItem">
+                <DataTemplate>
 
-                        <Border Padding="15" Margin="5" BackgroundColor="White">
+                    <Border Padding="15" Margin="5" BackgroundColor="{StaticResource White}">
 
-                            <Border.GestureRecognizers>
-                                <!-- Tap Border Item to Nagivage for Edit -->
-                                <TapGestureRecognizer x:DataType="model:ICustomerItem" Command="{Binding NavigationToEditItemCommand, 
-                                        Source={RelativeSource AncestorType={x:Type viewModel:CustomerItemsViewModel}}}" CommandParameter="{Binding .}" />
-                            </Border.GestureRecognizers>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer  Command="{Binding Path=BindingContext.NavigationToEditItemCommand, 
+                                 Source={RelativeSource AncestorType={x:Type ContentPage}}}" CommandParameter="{Binding .}" />
+                        </Border.GestureRecognizers>
 
-                            <Grid ColumnDefinitions="Auto,*,Auto" VerticalOptions="Center" ColumnSpacing="20">
+                        <Grid ColumnDefinitions="Auto,*,Auto" VerticalOptions="Center" ColumnSpacing="20">
 
-                                <Image x:DataType="model:ICustomerItem" Source="{Binding Image}"
-                                       WidthRequest="40" HeightRequest="40"   Aspect="AspectFit" Grid.Column="0"/>
+                            <Image x:DataType="model:ICustomerItem" Source="{Binding Image}"
+                             WidthRequest="40" HeightRequest="40" Aspect="AspectFit" Grid.Column="0"/>
 
-                                <VerticalStackLayout x:DataType="model:ICustomerItem"  Grid.Column="1" VerticalOptions="Center" >
-                                    <Label Text="{Binding Remarks}"  FontSize="16" TextColor="DarkGray" />
-                                </VerticalStackLayout>
+                            <VerticalStackLayout x:DataType="model:ICustomerItem" Grid.Column="1" 
+                                                 VerticalOptions="Center" HorizontalOptions="CenterAndExpand" >
+                                <Label Text="{Binding Remarks}" FontSize="16" TextColor="{StaticResource Gray400}" />
+                            </VerticalStackLayout>
 
-                                <!-- Delete Button -->
-                                <Button Text="Delete" x:DataType="model:ICustomerItem"  Command="{Binding RemoveItemCommand, 
-                                        Source={RelativeSource AncestorType={x:Type viewModel:CustomerItemsViewModel}}}"
-                                        CommandParameter="{Binding .}" BackgroundColor="RoyalBlue" TextColor="White" Padding="10,5" Grid.Column="2"/>
+                            <!-- Delete Button -->
+                            <Button Text="Delete" Grid.Column="2" Command="{Binding Path=BindingContext.DeleteItemCommand, 
+                                    Source={RelativeSource AncestorType={x:Type ContentPage}}}" CommandParameter="{Binding .}"                            
+                                    BackgroundColor="{StaticResource Primary}" TextColor="{StaticResource White}" Padding="10,5" />
 
-                            </Grid>
-                        </Border>
+                        </Grid>
 
-                    </DataTemplate>
-                </BindableLayout.ItemTemplate>
-            </StackLayout>
-        </ScrollView>
+                    </Border>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
 
         <!--Add New Item Button at the bottom -->
-        <Button Grid.Row="1" Text="Add New Item.." WidthRequest="350"  TextColor="White"
-                x:DataType="viewModel:CustomerItemsViewModel" Command="{Binding NavigationToAddItemCommand}" BackgroundColor="RoyalBlue" />
+        <Button Grid.Row="1" Text="Add New.." WidthRequest="380"  TextColor="{StaticResource white}"
+                x:DataType="viewModel:CustomerItemsViewModel" Command="{Binding NavigationToAddItemCommand}" BackgroundColor="{StaticResource Primary}" />
 
     </Grid>
 

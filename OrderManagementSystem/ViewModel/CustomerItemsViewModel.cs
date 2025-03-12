@@ -51,7 +51,7 @@ public partial class CustomerItemsViewModel : ObservableObject
 
 
     [RelayCommand]
-    public async Task RemoveItem(ICustomerItem item)
+    public async Task DeleteItem(ICustomerItem item)
     {
         if (item != null) {
             await item.Remove(); // Remove From DB
