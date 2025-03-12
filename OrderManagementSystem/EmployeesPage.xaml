@@ -2,56 +2,55 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="OrderManagementSystem.EmployeesPage"
-             xmlns:model="clr-namespace:OrderManagementSystem.Interfaces"
-             xmlns:viewModel="clr-namespace:OrderManagementSystem.ViewModel"
+             xmlns:model="clr-namespace:OrderManagementSystem.Model"
+             xmlns:viewModel="clr-namespace:OrderManagementSystem.ViewModel"              
              Title="EmployeesPage">
 
 
     <Grid RowDefinitions="*,Auto">
-        
-        <ScrollView  Grid.Row="0" Margin="20">
-            <StackLayout x:DataType="viewModel:EmployeesViewModel" BindableLayout.ItemsSource="{Binding Employees}">
-                <BindableLayout.ItemTemplate>
-                    <DataTemplate>
-                        <Border Padding="15" Margin="5" BackgroundColor="White">
 
-                            <Border.GestureRecognizers>
-                                <!-- Tap Employee entry to Nagivage for Edit -->
-                                <TapGestureRecognizer x:DataType="model:IPerson" Command="{Binding NavigationToEditEmployeeCommand, 
-                                        Source={RelativeSource AncestorType={x:Type viewModel:EmployeesViewModel}}}" CommandParameter="{Binding .}" />
-                            </Border.GestureRecognizers>
+        <CollectionView Grid.Row="0" Margin="10" ItemsSource="{Binding Path=BindingContext.Employees,Source={RelativeSource AncestorType={x:Type ContentPage}}}" SelectionMode="Single" >
+            <CollectionView.ItemTemplate  x:DataType="model:Employee">
+                <DataTemplate>
 
-                            <Grid ColumnDefinitions="Auto,*,Auto,Auto" VerticalOptions="Center" ColumnSpacing="15">
+                    <Border Padding="15" Margin="5" BackgroundColor="White" InputTransparent="False">
 
-                                <Image Source="user.png" WidthRequest="40" HeightRequest="40" Aspect="AspectFit" Grid.Column="0"/>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer  Command="{Binding Path=BindingContext.NavigationToEditEmployeeCommand, 
+                             Source={RelativeSource AncestorType={x:Type ContentPage}}}" CommandParameter="{Binding .}" />
+                        </Border.GestureRecognizers>
 
-                                <VerticalStackLayout x:DataType="model:IPerson"  Grid.Column="1"  >
-                                    <Label Text="{Binding Name}" FontSize="17" TextColor="Black" />
-                                    <Label Text="{Binding LastName}" FontAttributes="Bold" FontSize="17" TextColor="Black" />
-                                </VerticalStackLayout>
+                        <Grid ColumnDefinitions="Auto,*,Auto,Auto" VerticalOptions="Center" ColumnSpacing="15">
 
-                                <VerticalStackLayout x:DataType="model:IPerson"  Grid.Column="2">
-                                    <Label Text="Mobile" FontSize="14" TextColor="DarkGray" />
-                                    <Label Text="{Binding Mobile}" FontAttributes="Bold" FontSize="18" TextColor="Black" />
-                                </VerticalStackLayout>
+                            <Image Source="user.png" WidthRequest="40" HeightRequest="40"  Aspect="AspectFit" Grid.Column="0"/>
 
-                                <VerticalStackLayout x:DataType="model:IPerson"   Grid.Column="3">
-                                    <Button Text="Delete" Command="{Binding DeleteEmployeeCommand, 
-                                            Source={RelativeSource AncestorType={x:Type viewModel:EmployeesViewModel}}}"
-                                    CommandParameter="{Binding .}" BackgroundColor="RoyalBlue" TextColor="White" Padding="10,5" />
-                                </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1">
+                                <Label  x:DataType="model:Employee" Text="{Binding Name}" FontSize="17" TextColor="{StaticResource Black}" />
+                                <Label  x:DataType="model:Employee" Text="{Binding LastName}"  FontSize="17" TextColor="{StaticResource Black}" />
+                            </VerticalStackLayout>
 
-                            </Grid>
-                        </Border>
-                    </DataTemplate>
-                </BindableLayout.ItemTemplate>
-            </StackLayout>
-        </ScrollView>
+                            <VerticalStackLayout Grid.Column="2">
+                                <Label Text="Mobile" FontSize="14" TextColor="{StaticResource Gray400}" />
+                                <Label x:DataType="model:Employee" Text="{Binding Mobile}"  FontSize="18" TextColor="{StaticResource Black}" />
+                            </VerticalStackLayout>
 
-        <!--Add New Item Button at the bottom -->
-        <Button Grid.Row="1" Text="Add New .." WidthRequest="350"  TextColor="White"
-          x:DataType="viewModel:EmployeesViewModel" Command="{Binding NavigationToAddEmployeeCommand}" BackgroundColor="RoyalBlue" />
-        
+                            <VerticalStackLayout Grid.Column="3">
+                                <Button Text="Delete" Command="{Binding Path=BindingContext.DeleteEmployeeCommand, 
+                                    Source={RelativeSource AncestorType={x:Type ContentPage}}}" CommandParameter="{Binding .}"                            
+                                BackgroundColor="{StaticResource Primary}" TextColor="{StaticResource White}" Padding="10,5" />
+                            </VerticalStackLayout>
+
+                        </Grid>
+
+                    </Border>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Grid.Row="1" Text="Add New.."  WidthRequest="380" x:DataType="viewModel:EmployeesViewModel" 
+                Command="{Binding NavigationToAddEmployeeCommand}" TextColor="{StaticResource White}" BackgroundColor="{StaticResource Primary}" />
+
     </Grid>
 
 

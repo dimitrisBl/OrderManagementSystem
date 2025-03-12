@@ -1,6 +1,6 @@
-using OrderManagementSystem.ViewModel;
-
 namespace OrderManagementSystem;
+
+using OrderManagementSystem.ViewModel;
 
 public partial class EmployeesPage : ContentPage
 {
