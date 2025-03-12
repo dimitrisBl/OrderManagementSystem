@@ -22,6 +22,9 @@
 		<!-- Enable XAML Compilation for bindings with Source -->
 		<MauiEnableXamlCBindingWithSourceCompilation>true</MauiEnableXamlCBindingWithSourceCompilation>
 
+		<!-- Ignore the XAML file warnings about Compiled Binding -->
+		<NoWarn>$(NoWarn);XC0022;XC0023</NoWarn>
+		
 		<!-- Display name -->
 		<ApplicationTitle>OrderManagementSystem</ApplicationTitle>
 
