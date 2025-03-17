@@ -63,8 +63,6 @@ public partial class CustomersViewModel : ObservableObject
             SelectedCustomer.Name = Name.Value;
             SelectedCustomer.LastName = LastName.Value;
             SelectedCustomer.Mobile = Mobile.Value;
-            SelectedCustomer.City = City.Value;
-            SelectedCustomer.Address = Address.Value;
             SelectedCustomer.Email = Email.Value;
             SelectedCustomer.Remarks = Remarks;
             customer = SelectedCustomer;
@@ -74,8 +72,7 @@ public partial class CustomersViewModel : ObservableObject
         {
             customer = (Customer)PersonFactory.GetPerson(PersonType.CUSTOMER);
             customer.Name= Name.Value; customer.LastName = LastName.Value;
-            customer.Mobile = Mobile.Value; customer.City = City.Value;
-            customer.Address = Address.Value; customer.Email = Email.Value;
+            customer.Mobile = Mobile.Value;  customer.Email = Email.Value;
             customer.Remarks = Remarks; customer.SyncStatus = "Pending";
             // Add New Customer
             await dbservice.AddItem(customer);

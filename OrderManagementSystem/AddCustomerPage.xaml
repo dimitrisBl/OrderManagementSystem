@@ -33,20 +33,6 @@
                        IsVisible="{Binding Mobile.IsValid, Converter={StaticResource InverseBoolConverter}}" />
             </VerticalStackLayout>
 
-            <!-- City Entry -->
-            <VerticalStackLayout>
-                <Entry Text="{Binding City.Value}" Placeholder="Enter City" />
-                <Label Text="{Binding City.ErrorMessage}" TextColor="Red" 
-                       IsVisible="{Binding City.IsValid, Converter={StaticResource InverseBoolConverter}}" />
-            </VerticalStackLayout>
-
-            <!-- Address Entry -->
-            <VerticalStackLayout>
-                <Entry Text="{Binding Address.Value}" Placeholder="Enter Address" />
-                <Label Text="{Binding Address.ErrorMessage}" TextColor="Red" 
-                       IsVisible="{Binding Address.IsValid, Converter={StaticResource InverseBoolConverter}}" />
-            </VerticalStackLayout>
-
             <!-- Email Entry -->
             <VerticalStackLayout>
                 <Entry Text="{Binding Email.Value}" Placeholder="Enter Email" Keyboard="Email" />

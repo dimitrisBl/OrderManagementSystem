@@ -38,8 +38,6 @@ public partial class AddCustomerPage : ContentPage
         _viewModel.Name.Value = Customer.Name;
         _viewModel.LastName.Value = Customer.LastName;
         _viewModel.Mobile.Value = Customer.Mobile;
-        _viewModel.City.Value = Customer.City;
-        _viewModel.Address.Value = Customer.Address;
         _viewModel.Email.Value = Customer.Email;
         _viewModel.Remarks = Customer.Remarks;
     }

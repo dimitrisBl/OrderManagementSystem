@@ -66,3 +66,39 @@ public partial class CustomerItemsViewModel : ObservableObject
     { get => customerItems; set => SetProperty(ref customerItems, value); }
 
 }
+
+public class CustomerItemTemplateSelector : DataTemplateSelector
+{
+
+    public DataTemplate carTemplate;
+    public DataTemplate houseTemplate;
+
+
+    public CustomerItemTemplateSelector()
+    {
+        carTemplate = new DataTemplate();
+        houseTemplate = new DataTemplate();
+
+    }
+
+    protected override DataTemplate OnSelectTemplate(object item, BindableObject container)
+    {
+        if (item is Car)
+            return CarTemplate;
+
+        if (item is House)
+            return HouseTemplate;
+
+        return new DataTemplate();
+    }
+
+    public DataTemplate CarTemplate
+    { get => carTemplate; set => carTemplate = value; }
+
+    public DataTemplate HouseTemplate
+    { get => houseTemplate; set => houseTemplate = value; }
+
+}
+
+
+

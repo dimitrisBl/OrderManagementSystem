@@ -27,6 +27,9 @@ public class House : ICustomerItem
     private string _remarks;
 
     [AllowNull]
+    private string _city;
+
+    [AllowNull]
     private string _address;
 
     [AllowNull]
@@ -38,8 +41,8 @@ public class House : ICustomerItem
         _customerId = customerId;
     }
 
-    public House(int customerId, int floor, string remarks,string address, string addressRemarks, double squareMeters) {
-        _customerId = customerId; _floor = floor;
+    public House(int customerId, int floor, string remarks, string city, string address, string addressRemarks, double squareMeters) {
+        _customerId = customerId; _floor = floor; _city = city;
         _remarks = remarks; _address = address; _squareMeters = squareMeters;
     }
 
@@ -61,6 +64,11 @@ public class House : ICustomerItem
     [Column("REMARKS")]
     public string Remarks
     { get { return _remarks; } set { _remarks = value; } }
+
+
+    [Column("CITY")]
+    public string City
+    { get { return _city; } set { _city = value; } }
 
     [Column("ADDRESS")]
     public string Addess
