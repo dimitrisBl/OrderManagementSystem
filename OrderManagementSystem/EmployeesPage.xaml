@@ -13,7 +13,7 @@
             <CollectionView.ItemTemplate  x:DataType="model:Employee">
                 <DataTemplate>
 
-                    <Border Padding="15" BackgroundColor="{StaticResource White}" InputTransparent="False">
+                    <Border Padding="15"  BackgroundColor="{StaticResource White}" InputTransparent="False">
 
                         <Border.GestureRecognizers>
                             <TapGestureRecognizer  Command="{Binding Path=BindingContext.NavigationToEditEmployeeCommand, 
