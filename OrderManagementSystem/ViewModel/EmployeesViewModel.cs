@@ -31,10 +31,15 @@ public partial class EmployeesViewModel : ObservableObject, IQueryAttributable
     private bool employeeIsEditing;
 
     [AllowNull]
-    private ObservableCollection<IPerson> employees;
+    private ObservableCollection<Employee> employees;
 
     [AllowNull]
     private readonly List<string> employeeSalaryMethods;
+
+    public EmployeesViewModel()  {
+        employeeIsEditing = false;
+        employee = (Employee)PersonFactory.GetPerson(PersonType.EMPLOYEE);
+    }
 
     public EmployeesViewModel(ValidationService validation) {
         employeeIsEditing = false;
@@ -44,7 +49,7 @@ public partial class EmployeesViewModel : ObservableObject, IQueryAttributable
     }
 
     public async Task LoadEmployees(){
-        Employees = new ObservableCollection<IPerson>
+        Employees = new ObservableCollection<Employee>
         (await DatabaseInitializer.EmployeesService.GetAll());
     }
 
@@ -74,7 +79,7 @@ public partial class EmployeesViewModel : ObservableObject, IQueryAttributable
 
 
     [RelayCommand]
-    public async Task NavigationToEditEmployee(IPerson employee) {
+    public async Task NavigationToEditEmployee(Employee employee) {
         Dictionary<string, object> navigationParams = new Dictionary
         <string, object>() { {"Employee", employee}, {"EmployeeIsEditing", true}};
         await Shell.Current.GoToAsync(nameof(EmployeeDetailsPage), navigationParams);
@@ -140,7 +145,7 @@ public partial class EmployeesViewModel : ObservableObject, IQueryAttributable
     public string Remarks
     { get => remarks; set => SetProperty(ref remarks, value); }
 
-    public ObservableCollection<IPerson> Employees 
+    public ObservableCollection<Employee> Employees 
     { get => employees; set => SetProperty(ref employees, value); }
 
     public List<string> EmployeeSalaryMethods

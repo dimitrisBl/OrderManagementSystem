@@ -24,12 +24,6 @@ public class Customer : IPerson
     private string _mobile;
 
     [AllowNull]
-    private string _city;
-
-    [AllowNull]
-    private string _address;
-
-    [AllowNull]
     private string _email;
 
     [AllowNull]
@@ -38,10 +32,10 @@ public class Customer : IPerson
     // Public parameterless constructor
     public Customer() {}
 
-    public Customer(string name, string lastName, string mobile, string city, string address, string email,string remarks, string syncStatus)
+    public Customer(string name, string lastName, string mobile,string email,string remarks, string syncStatus)
     {
         Name = name; LastName = lastName; Mobile = mobile;
-        City = city; Address = address;  Email = email; Remarks = remarks; SyncStatus = syncStatus;
+        Email = email; Remarks = remarks; SyncStatus = syncStatus;
     }
 
     [PrimaryKey]
@@ -61,14 +55,6 @@ public class Customer : IPerson
     [Column("MOBILE")]
     public string Mobile 
     { get { return _mobile; } set { _mobile = value; } }
-
-    [Column("CITY")]
-    public string City
-    { get { return _city; } set { _city = value; } }
-
-    [Column("ADDRESS")]
-    public string Address
-    { get { return _address; } set { _address = value; } }
 
     [Column("EMAIL")]
     public string Email

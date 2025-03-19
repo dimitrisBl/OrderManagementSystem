@@ -2,71 +2,57 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="OrderManagementSystem.AddCustomerPage"
-             xmlns:local="clr-namespace:OrderManagementSystem"
              xmlns:viewmodel="clr-namespace:OrderManagementSystem.ViewModel"  
              xmlns:validation="clr-namespace:OrderManagementSystem.Validation"
              x:DataType="viewmodel:CustomersViewModel"
-             BackgroundColor="White"
              Title="AddCustomerPage">
 
-    <ScrollView>
-        <VerticalStackLayout Padding="20" Spacing="15" VerticalOptions="FillAndExpand">
+    <Grid RowDefinitions="*,Auto">
 
-            <!-- Name Entry -->
-            <VerticalStackLayout>
-                <Entry Text="{Binding Name.Value}" Placeholder="Enter Name" />
-                <Label Text="{Binding Name.ErrorMessage}" TextColor="Red" 
+        <ScrollView>
+            <VerticalStackLayout Padding="20" Spacing="15"  VerticalOptions="FillAndExpand">
+
+                <!-- Name Entry -->
+                <VerticalStackLayout >
+                    <Entry Text="{Binding Name.Value}" Placeholder="Enter Name" />
+                    <Label Text="{Binding Name.ErrorMessage}" TextColor="Red" 
                        IsVisible="{Binding Name.IsValid, Converter={StaticResource InverseBoolConverter}}" />
-            </VerticalStackLayout>
+                </VerticalStackLayout>
 
-            <!-- LastName Entry -->
-            <VerticalStackLayout>
-                <Entry Text="{Binding LastName.Value}" Placeholder="Enter LastName" />
-                <Label Text="{Binding LastName.ErrorMessage}" TextColor="Red" 
+                <!-- LastName Entry -->
+                <VerticalStackLayout>
+                    <Entry Text="{Binding LastName.Value}" Placeholder="Enter LastName" />
+                    <Label Text="{Binding LastName.ErrorMessage}" TextColor="Red" 
                        IsVisible="{Binding LastName.IsValid, Converter={StaticResource InverseBoolConverter}}" />
-            </VerticalStackLayout>
+                </VerticalStackLayout>
 
-            <!-- Mobile Entry -->
-            <VerticalStackLayout>
-                <Entry Text="{Binding Mobile.Value}" Placeholder="Enter Mobile" Keyboard="Telephone" />
-                <Label Text="{Binding Mobile.ErrorMessage}" TextColor="Red" 
+                <!-- Mobile Entry -->
+                <VerticalStackLayout>
+                    <Entry Text="{Binding Mobile.Value}" Placeholder="Enter Mobile" Keyboard="Telephone" />
+                    <Label Text="{Binding Mobile.ErrorMessage}" TextColor="Red" 
                        IsVisible="{Binding Mobile.IsValid, Converter={StaticResource InverseBoolConverter}}" />
-            </VerticalStackLayout>
+                </VerticalStackLayout>
 
-            <!-- City Entry -->
-            <VerticalStackLayout>
-                <Entry Text="{Binding City.Value}" Placeholder="Enter City" />
-                <Label Text="{Binding City.ErrorMessage}" TextColor="Red" 
-                       IsVisible="{Binding City.IsValid, Converter={StaticResource InverseBoolConverter}}" />
-            </VerticalStackLayout>
-
-            <!-- Address Entry -->
-            <VerticalStackLayout>
-                <Entry Text="{Binding Address.Value}" Placeholder="Enter Address" />
-                <Label Text="{Binding Address.ErrorMessage}" TextColor="Red" 
-                       IsVisible="{Binding Address.IsValid, Converter={StaticResource InverseBoolConverter}}" />
-            </VerticalStackLayout>
-
-            <!-- Email Entry -->
-            <VerticalStackLayout>
-                <Entry Text="{Binding Email.Value}" Placeholder="Enter Email" Keyboard="Email" />
-                <Label Text="{Binding Email.ErrorMessage}" TextColor="Red" 
+                <!-- Email Entry -->
+                <VerticalStackLayout>
+                    <Entry Text="{Binding Email.Value}" Placeholder="Enter Email" Keyboard="Email" />
+                    <Label Text="{Binding Email.ErrorMessage}" TextColor="Red" 
                        IsVisible="{Binding Email.IsValid, Converter={StaticResource InverseBoolConverter}}" />
+                </VerticalStackLayout>
+
+                <!-- Remarks Entry -->
+                <VerticalStackLayout>
+                    <Entry x:Name="remarksEntryField" Placeholder="Enter Remarks" Text="{Binding Remarks}" />
+                </VerticalStackLayout>
+    
             </VerticalStackLayout>
+        </ScrollView>
 
-            <!-- Remarks Entry -->
-            <VerticalStackLayout>
-                <Entry x:Name="remarksEntryField" Placeholder="Enter Remarks" Text="{Binding Remarks}" />
-            </VerticalStackLayout>
+        <Button Grid.Row="1" Text="Save" WidthRequest="380"  TextColor="{StaticResource White}"
+                Command="{Binding SaveCustomerCommand}" BackgroundColor="{StaticResource Primary}"/>
 
-             <!--Save Button at the bottom--> 
-            <Button Text="Save" Command="{Binding SaveCustomerCommand}" 
-                    BackgroundColor="RoyalBlue" TextColor="White"
-                    VerticalOptions="End" HorizontalOptions="FillAndExpand"/>
-           
 
-        </VerticalStackLayout>
-    </ScrollView>
+    </Grid>
 
 
 </ContentPage>

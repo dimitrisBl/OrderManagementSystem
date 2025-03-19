@@ -2,52 +2,96 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="OrderManagementSystem.CustomerItemsPage"
-             xmlns:model="clr-namespace:OrderManagementSystem.Interfaces"
+             xmlns:model="clr-namespace:OrderManagementSystem.Model"
              xmlns:viewModel="clr-namespace:OrderManagementSystem.ViewModel"
              Title="CustomerItemsPage">
 
-    <Grid RowDefinitions="*,Auto">
-        
-        <ScrollView  Grid.Row="0" Margin="20">
-            <StackLayout x:DataType="viewModel:CustomerItemsViewModel" BindableLayout.ItemsSource="{Binding CustomerItems}">
-                <BindableLayout.ItemTemplate>
-                    <DataTemplate>
 
-                        <Border Padding="15" Margin="5" BackgroundColor="White">
+    <ContentPage.Resources >
+        <ResourceDictionary >
 
-                            <Border.GestureRecognizers>
-                                <!-- Tap Border Item to Nagivage for Edit -->
-                                <TapGestureRecognizer x:DataType="model:ICustomerItem" Command="{Binding NavigationToEditItemCommand, 
-                                        Source={RelativeSource AncestorType={x:Type viewModel:CustomerItemsViewModel}}}" CommandParameter="{Binding .}" />
-                            </Border.GestureRecognizers>
+             <!--Template for Car Items--> 
+            <DataTemplate x:Key="CarTemplate" >
+                <Border Padding="15" BackgroundColor="{StaticResource White}">
 
-                            <Grid ColumnDefinitions="Auto,*,Auto" VerticalOptions="Center" ColumnSpacing="20">
+                    <Border.GestureRecognizers >
+                         <!--Tap Border Item to Nagivage for Edit--> 
+                        <TapGestureRecognizer  Command="{Binding Path=BindingContext.NavigationToEditItemCommand, 
+                            Source={RelativeSource AncestorType={x:Type ContentPage}}}" CommandParameter="{Binding .}" />
+                    </Border.GestureRecognizers>
 
-                                <Image x:DataType="model:ICustomerItem" Source="{Binding Image}"
-                                       WidthRequest="40" HeightRequest="40"   Aspect="AspectFit" Grid.Column="0"/>
+                    <Grid ColumnDefinitions="Auto,*,Auto" VerticalOptions="Center" ColumnSpacing="20">
 
-                                <VerticalStackLayout x:DataType="model:ICustomerItem"  Grid.Column="1" VerticalOptions="Center" >
-                                    <Label Text="{Binding Remarks}"  FontSize="16" TextColor="DarkGray" />
-                                </VerticalStackLayout>
+                        <Image x:DataType="model:Car" Source="{Binding Image}"
+                               WidthRequest="40" HeightRequest="40"   Aspect="AspectFit" Grid.Column="0"/>
 
-                                <!-- Delete Button -->
-                                <Button Text="Delete" x:DataType="model:ICustomerItem"  Command="{Binding RemoveItemCommand, 
-                                        Source={RelativeSource AncestorType={x:Type viewModel:CustomerItemsViewModel}}}"
-                                        CommandParameter="{Binding .}" BackgroundColor="RoyalBlue" TextColor="White" Padding="10,5" Grid.Column="2"/>
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                            <Label x:DataType="model:Car" Text="{Binding BrandName}" FontSize="14" TextColor="{StaticResource Black}"/>
+                        </VerticalStackLayout>
 
-                            </Grid>
-                        </Border>
+                        <!--Delete Button-->
+                        <Button Text="Delete" Grid.Column="2" Command="{Binding Path=BindingContext.DeleteItemCommand, 
+                                 Source={RelativeSource AncestorType={x:Type ContentPage}}}" CommandParameter="{Binding .}"                            
+                        BackgroundColor="{StaticResource Primary}" TextColor="{StaticResource White}" Padding="10,5" />
 
-                    </DataTemplate>
-                </BindableLayout.ItemTemplate>
-            </StackLayout>
-        </ScrollView>
+                    </Grid>
 
-        <!--Add New Item Button at the bottom -->
-        <Button Grid.Row="1" Text="Add New Item.." WidthRequest="350"  TextColor="White"
-                x:DataType="viewModel:CustomerItemsViewModel" Command="{Binding NavigationToAddItemCommand}" BackgroundColor="RoyalBlue" />
+                </Border>
+            </DataTemplate>
+
+            <!--Template for House Items-->
+            <DataTemplate x:Key="HouseTemplate">
+                <Border Padding="15" BackgroundColor="{StaticResource White}">
+
+                    <Border.GestureRecognizers>
+                         <!--Tap Border Item to Nagivage for Edit--> 
+                        <TapGestureRecognizer  Command="{Binding Path=BindingContext.NavigationToEditItemCommand, 
+                           Source={RelativeSource AncestorType={x:Type ContentPage}}}" CommandParameter="{Binding .}" />
+                    </Border.GestureRecognizers>
+
+                    <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto, Auto" VerticalOptions="Center" ColumnSpacing="30">
+
+                        <!--Image in the first column-->
+                        <Image x:DataType="model:House" Source="{Binding Image}" 
+                               WidthRequest="40" HeightRequest="40" Aspect="AspectFit" Grid.Column="0"  />
+
+                        <!--City and Address in the second column-->
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Start">
+                            <Label x:DataType="model:House" Text="{Binding City}" FontSize="16" TextColor="{StaticResource Black}"/>
+                            <Label x:DataType="model:House" Text="{Binding Addess}" FontSize="16" TextColor="{StaticResource Black}"/>
+                        </VerticalStackLayout>
+
+                        <!--Delete Button-->
+                        <Button Text="Delete" Grid.Column="2" Command="{Binding Path=BindingContext.DeleteItemCommand, 
+                                Source={RelativeSource AncestorType={x:Type ContentPage}}}" CommandParameter="{Binding .}"                            
+                                BackgroundColor="{StaticResource Primary}" TextColor="{StaticResource White}" Padding="10,5" />
+                    </Grid>
+
+                </Border>
+            </DataTemplate>
+
+             <!--DataTemplateSelector--> 
+            <viewModel:CustomerItemTemplateSelector x:Key="CustomerItemTemplateSelector"
+                       CarTemplate="{StaticResource CarTemplate}" HouseTemplate="{StaticResource HouseTemplate}" />
+
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+
+
+    <Grid RowDefinitions="*,Auto" >
+
+        <CollectionView Grid.Row="0" Margin="10" ItemsSource="{Binding Path=BindingContext.CustomerItems,
+                       Source={RelativeSource AncestorType={x:Type ContentPage}}}" SelectionMode="Single" 
+                       ItemTemplate="{StaticResource CustomerItemTemplateSelector}">
+        </CollectionView>
+
+        <!--Add New Item Button at the bottom-->
+        <Button Grid.Row="1" Text="Add New.." WidthRequest="380"  TextColor="{StaticResource White}"
+                x:DataType="viewModel:CustomerItemsViewModel" Command="{Binding NavigationToAddItemCommand}" BackgroundColor="{StaticResource Primary}" />
 
     </Grid>
+
 
 
 </ContentPage>

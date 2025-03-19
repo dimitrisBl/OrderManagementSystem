@@ -6,15 +6,13 @@
              xmlns:model="clr-namespace:OrderManagementSystem.Model"          
              Title="CustomersPage" >
 
-    <VerticalStackLayout Padding="10" BackgroundColor="LightGray">
-        <CollectionView ItemsSource="{Binding Customers}" SelectionMode="None">
-      
-            <CollectionView.ItemTemplate>
+    <Grid RowDefinitions="*,Auto">
 
+        <CollectionView  Grid.Row="0" Margin="10" ItemsSource="{Binding Path=BindingContext.Customers, Source={RelativeSource AncestorType={x:Type ContentPage}}}" SelectionMode="None">
+            <CollectionView.ItemTemplate x:DataType="model:Customer">
                 <DataTemplate >
-                  
                     <SwipeView>
-
+                        
                         <SwipeView.RightItems>
                             <SwipeItems>
                                 <SwipeItem Text="Delete" BackgroundColor="Red" Command="{Binding Source={RelativeSource                   
@@ -22,45 +20,42 @@
                             </SwipeItems>
                         </SwipeView.RightItems>
 
-                        <Border Padding="15" BackgroundColor="White">
-                                                         
-                                <Border.GestureRecognizers >
-                                    <TapGestureRecognizer Command="{Binding Source={RelativeSource 
+                        <Border Padding="15" VerticalOptions="Center" BackgroundColor="{StaticResource White}">
+
+                            <Border.GestureRecognizers >
+                                <TapGestureRecognizer Command="{Binding Source={RelativeSource 
                                     AncestorType={x:Type viewModel:CustomersViewModel}},Path=NagivationToEditCommand}" CommandParameter="{Binding .}" />
-                                </Border.GestureRecognizers>
+                            </Border.GestureRecognizers>
 
+                            <Grid ColumnDefinitions="Auto,*,Auto,Auto" VerticalOptions="Center" ColumnSpacing="15">
 
-                            <Grid ColumnDefinitions="Auto,*,Auto,Auto" VerticalOptions="Center" ColumnSpacing="25">
+                                <Image Source="user.png" WidthRequest="40" HeightRequest="40" Aspect="AspectFit" Grid.Column="0"/>
 
-                                    <Image Source="user.png" WidthRequest="40" HeightRequest="40" Aspect="AspectFit" Grid.Column="0"/>
+                                <VerticalStackLayout x:DataType="model:Customer"  Grid.Column="1"  >
+                                    <Label Text="{Binding Name}" FontSize="17" TextColor="{StaticResource Black}"/>
+                                    <Label Text="{Binding LastName}"  FontSize="17" TextColor="{StaticResource Black}"/>
+                                </VerticalStackLayout>
 
-                                    <VerticalStackLayout x:DataType="model:Customer"  Grid.Column="1"  >
-                                        <Label Text="{Binding Name}" FontSize="17" TextColor="Black" />
-                                        <Label Text="{Binding LastName}" FontAttributes="Bold" FontSize="17" TextColor="Black" />
-                                    </VerticalStackLayout>
-                             
+                                <VerticalStackLayout x:DataType="model:Customer" Grid.Column="2">
+                                    <Label Text="Mobile" FontSize="15" TextColor="{StaticResource Gray400}" />
+                                    <Label Text="{Binding Mobile}" FontAttributes="Bold" FontSize="18" TextColor="{StaticResource Black}" />
+                                </VerticalStackLayout>
 
-                                    <VerticalStackLayout x:DataType="model:Customer"  Grid.Column="2">
-                                    <Label Text="Mobile" FontSize="14" TextColor="DarkGray" />
-                                        <Label Text="{Binding Mobile}" FontAttributes="Bold" FontSize="18" TextColor="Black" />
-                                    </VerticalStackLayout>
-
-                                <ImageButton Source="data.png" WidthRequest="35" HeightRequest="40"  Grid.Column="3"  Aspect="AspectFit" 
-                                             CommandParameter="{Binding .}" Command="{Binding Source={RelativeSource AncestorType={x:Type viewModel:CustomersViewModel}}, Path=NavigationToCustomerItemsCommand}"/>
-                                        
+                                <ImageButton Source="data.png" WidthRequest="35" HeightRequest="40" Grid.Column="3" Aspect="AspectFit" CommandParameter="{Binding .}"
+                                 Command="{Binding Source={RelativeSource AncestorType={x:Type viewModel:CustomersViewModel}}, Path=NavigationToCustomerItemsCommand}"/>
+                                               
                             </Grid>
-                           
-                                
-                        </Border>
 
+                        </Border>
+                        
                     </SwipeView>
                 </DataTemplate>
-                
             </CollectionView.ItemTemplate>
         </CollectionView>
 
-        <Button x:Name="AddCustomerButton" Text="Add New.." Command="{Binding NagivationToAddCommand}" Margin="0,5,0,0"/>
+        <Button Grid.Row="1" Text="Add New.." WidthRequest="380" x:DataType="viewModel:CustomersViewModel"
+                Command="{Binding NagivationToAddCommand}" TextColor="{StaticResource white}" BackgroundColor="{StaticResource Primary}" />
 
-    </VerticalStackLayout>
+    </Grid>
 
 </ContentPage>

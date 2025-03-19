@@ -35,7 +35,7 @@ public partial class CustomersViewModel : ObservableObject
     {
         dbservice = DatabaseInitializer.CustomersService;
         syncService = sync;
-        validation.CustomerValidationRules(Name, LastName, Mobile, City, Address, Email);
+        validation.CustomerValidationRules(Name, LastName, Mobile, Email);
     }
 
     public async Task LoadCustomersAsync()
@@ -63,8 +63,6 @@ public partial class CustomersViewModel : ObservableObject
             SelectedCustomer.Name = Name.Value;
             SelectedCustomer.LastName = LastName.Value;
             SelectedCustomer.Mobile = Mobile.Value;
-            SelectedCustomer.City = City.Value;
-            SelectedCustomer.Address = Address.Value;
             SelectedCustomer.Email = Email.Value;
             SelectedCustomer.Remarks = Remarks;
             customer = SelectedCustomer;
@@ -74,8 +72,7 @@ public partial class CustomersViewModel : ObservableObject
         {
             customer = (Customer)PersonFactory.GetPerson(PersonType.CUSTOMER);
             customer.Name= Name.Value; customer.LastName = LastName.Value;
-            customer.Mobile = Mobile.Value; customer.City = City.Value;
-            customer.Address = Address.Value; customer.Email = Email.Value;
+            customer.Mobile = Mobile.Value;  customer.Email = Email.Value;
             customer.Remarks = Remarks; customer.SyncStatus = "Pending";
             // Add New Customer
             await dbservice.AddItem(customer);
@@ -156,13 +153,8 @@ public partial class CustomersViewModel : ObservableObject
         new Dictionary<string, object>{ { "Customer", customer } });
     }
 
-
-    private bool ValidateInputs()
-    {
-        return Name.Validate() & LastName.Validate() & Mobile.Validate()
-               & City.Validate() & Address.Validate() & Email.Validate();
-    }
-
+    private bool ValidateInputs() => Name.Validate() & 
+        LastName.Validate() & Mobile.Validate() & Email.Validate();
 
     #region "Public Properties"
 
@@ -174,12 +166,6 @@ public partial class CustomersViewModel : ObservableObject
 
     public ValidatableObject<string> Mobile
     { get => mobile; set => SetProperty(ref mobile, value); }
-
-    public ValidatableObject<string> City
-    { get => city; set => SetProperty(ref city, value); }
-
-    public ValidatableObject<string> Address
-    { get => address; set => SetProperty(ref address, value); }
 
     public ValidatableObject<string> Email
     { get => email; set => SetProperty(ref email, value); }
