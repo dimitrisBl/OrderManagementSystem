@@ -6,7 +6,4 @@ public interface ICustomerItem : IEntity
     string  Image { get; }
     string Remarks { get; set; }
 
-    Task Add();
-    Task Remove();
-    Task Update();
 }

@@ -99,7 +99,7 @@ public partial class CustomerItemViewModel : ObservableObject, IQueryAttributabl
     private void Picker_OnSelectedIndexChanged(object? sender, EventArgs e)
     { 
         Picker picker = (Picker)sender;
-
+        
         CustomerItemType type = CustomerItemFactory
              .GetTypesOfItems().ElementAt((picker).SelectedIndex);
 
@@ -160,23 +160,16 @@ public partial class CustomerItemViewModel : ObservableObject, IQueryAttributabl
         return entry;
     }
 
-    private Label GetLabel(string text, Color color, int fontSize)
-    {
-        return new Label(){ FontSize = 16,TextColor = color,Text = text };
-    }
 
-    private Entry GetEntry(string placeholder, int fontSize)
-    {
-        return new Entry() { FontSize = fontSize,Placeholder = placeholder};
-    }
+    private Label GetLabel(string text, Color color, int fontSize) => 
+        new Label() { FontSize = 16, TextColor = color, Text = text };
+ 
+    private Entry GetEntry(string placeholder, int fontSize) => 
+        new Entry() { FontSize = fontSize, Placeholder = placeholder };
 
-    private VerticalStackLayout GetVerticalLayout() 
-    {
-        return new VerticalStackLayout()
-        {  Padding = 20,Spacing = 15,
-           VerticalOptions = LayoutOptions.Fill};
-    }
-
+    private VerticalStackLayout GetVerticalLayout() => 
+        new VerticalStackLayout(){Padding = 20,Spacing = 15, VerticalOptions = LayoutOptions.Fill};
+ 
 
     public int CustomerID
     { get => customerID; set => customerID = value; }

@@ -7,6 +7,7 @@ using System.Collections.ObjectModel;
 using System.Diagnostics;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using OrderManagementSystem.Interfaces;
 using OrderManagementSystem.Model;
 using OrderManagementSystem.Service;
 using OrderManagementSystem.Validation;
@@ -26,23 +27,20 @@ public partial class CustomersViewModel : ObservableObject
     private bool isEditing;
     private Customer selectedCustomer;
 
-    private readonly LocalDbService<Customer> dbservice;
+
     private readonly SyncService<Customer> syncService;
     private ObservableCollection<Customer> customers = new();
 
 
     public CustomersViewModel(ValidationService validation,SyncService<Customer> sync)
     {
-        dbservice = DatabaseInitializer.CustomersService;
         syncService = sync;
         validation.CustomerValidationRules(Name, LastName, Mobile, Email);
     }
 
-    public async Task LoadCustomersAsync()
-    {
-        //await dbservice.InitializeDatabaseAsync(); // Ensure database table exists
-        var customerList = await dbservice.GetAll(); // Fetch from DB
-        Customers = new ObservableCollection<Customer>(customerList); // Populate ObservableCollection
+    public async Task LoadCustomersAsync()  {
+        Customers = new ObservableCollection<Customer>
+        (await DatabaseInitializer.CustomersService.GetAll()); 
     }
 
 
@@ -66,7 +64,7 @@ public partial class CustomersViewModel : ObservableObject
             SelectedCustomer.Email = Email.Value;
             SelectedCustomer.Remarks = Remarks;
             customer = SelectedCustomer;
-            await dbservice.UpdateItem(customer);
+            await DatabaseInitializer.UpdatePerson(customer);
         }
         else
         {
@@ -75,7 +73,7 @@ public partial class CustomersViewModel : ObservableObject
             customer.Mobile = Mobile.Value;  customer.Email = Email.Value;
             customer.Remarks = Remarks; customer.SyncStatus = "Pending";
             // Add New Customer
-            await dbservice.AddItem(customer);
+            await DatabaseInitializer.AddPerson(customer);
         }
 
         await Shell.Current.GoToAsync("..");
@@ -113,7 +111,7 @@ public partial class CustomersViewModel : ObservableObject
             if (success)
             {
                 customer.SyncStatus = "Synced";
-                await dbservice.UpdateItem(customer);
+                await DatabaseInitializer.UpdatePerson(customer);
             }
         }
         catch (Exception ex)
@@ -126,7 +124,7 @@ public partial class CustomersViewModel : ObservableObject
     public async Task DeleteCustomer(Customer customer)
     {
         if (customer == null) return;
-        await dbservice.RemoveItem(customer);
+        await DatabaseInitializer.RemovePerson(customer);
         await syncService.SyncSingleEntityAsync(customer, "DELETE", customer.Id);
         Customers.Remove(customer);
     }
@@ -148,7 +146,7 @@ public partial class CustomersViewModel : ObservableObject
     [RelayCommand]
     public async Task NavigationToCustomerItems(Customer customer)
     {
-        customer = await dbservice.GetById(customer.Id);
+        customer = await DatabaseInitializer.GetCustomer(customer.Id);
         await Shell.Current.GoToAsync(nameof(CustomerItemsPage),
         new Dictionary<string, object>{ { "Customer", customer } });
     }

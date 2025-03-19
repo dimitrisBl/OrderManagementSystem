@@ -60,6 +60,12 @@ public class DatabaseInitializer
     public static async Task RemoveItem(ICustomerItem item) => await item.Remove();
     public static async Task UpdateItem(ICustomerItem item) => await item.Update();
 
+    public static async Task AddPerson(IPerson person) => await person.Add();
+    public static async Task RemovePerson(IPerson person) => await person.Remove();
+    public static async Task UpdatePerson(IPerson person) => await person.Update();
+    public static async Task<Customer> GetCustomer(int customerID)  
+        => await CustomersService.GetById(customerID);
+
     public static async Task<List<ICustomerItem>> GetCustomerItems(int customerID)
     {
         // GET Customer ITEMS
