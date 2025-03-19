@@ -35,7 +35,7 @@ public partial class CustomersViewModel : ObservableObject
     {
         dbservice = DatabaseInitializer.CustomersService;
         syncService = sync;
-        validation.CustomerValidationRules(Name, LastName, Mobile, City, Address, Email);
+        validation.CustomerValidationRules(Name, LastName, Mobile, Email);
     }
 
     public async Task LoadCustomersAsync()
@@ -153,13 +153,8 @@ public partial class CustomersViewModel : ObservableObject
         new Dictionary<string, object>{ { "Customer", customer } });
     }
 
-
-    private bool ValidateInputs()
-    {
-        return Name.Validate() & LastName.Validate() & Mobile.Validate()
-               & City.Validate() & Address.Validate() & Email.Validate();
-    }
-
+    private bool ValidateInputs() => Name.Validate() & 
+        LastName.Validate() & Mobile.Validate() & Email.Validate();
 
     #region "Public Properties"
 
@@ -171,12 +166,6 @@ public partial class CustomersViewModel : ObservableObject
 
     public ValidatableObject<string> Mobile
     { get => mobile; set => SetProperty(ref mobile, value); }
-
-    public ValidatableObject<string> City
-    { get => city; set => SetProperty(ref city, value); }
-
-    public ValidatableObject<string> Address
-    { get => address; set => SetProperty(ref address, value); }
 
     public ValidatableObject<string> Email
     { get => email; set => SetProperty(ref email, value); }

@@ -24,12 +24,6 @@ public class Customer : IPerson
     private string _mobile;
 
     [AllowNull]
-    private string _city;
-
-    [AllowNull]
-    private string _address;
-
-    [AllowNull]
     private string _email;
 
     [AllowNull]

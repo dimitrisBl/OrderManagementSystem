@@ -23,13 +23,13 @@
         </HorizontalStackLayout>
 
         <VerticalStackLayout VerticalOptions="Start" Spacing="5" Padding="0,50,0,0">
-            <ScrollView  Grid.Row="1" Margin="20" x:Name="ItemFieldsScrollView">
+            <ScrollView  Grid.Row="1" Margin="10" x:Name="ItemFieldsScrollView">
                 <!-- Contents are created dynamically from ViewModel Class (CustomerItemViewModel) -->
             </ScrollView>
         </VerticalStackLayout>
 
         <!--Save Button at the bottom -->
-        <Button Grid.Row="2" Text="Save" WidthRequest="350"  TextColor="{StaticResource White}" 
+        <Button Grid.Row="2" Text="Save" WidthRequest="380"  TextColor="{StaticResource White}" 
               x:DataType="viewModel:CustomerItemViewModel" Command="{Binding SaveItemCommand}" BackgroundColor="{StaticResource Primary}" />
 
     </Grid>

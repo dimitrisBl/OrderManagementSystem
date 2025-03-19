@@ -7,12 +7,12 @@
              Title="CustomersPage" >
 
     <Grid RowDefinitions="*,Auto">
-        
-        <CollectionView  Grid.Row="0" Margin="10" ItemsSource="{Binding Customers}" SelectionMode="None">
+
+        <CollectionView  Grid.Row="0" Margin="10" ItemsSource="{Binding Path=BindingContext.Customers, Source={RelativeSource AncestorType={x:Type ContentPage}}}" SelectionMode="None">
             <CollectionView.ItemTemplate x:DataType="model:Customer">
                 <DataTemplate >
                     <SwipeView>
-
+                        
                         <SwipeView.RightItems>
                             <SwipeItems>
                                 <SwipeItem Text="Delete" BackgroundColor="Red" Command="{Binding Source={RelativeSource                   
@@ -54,7 +54,7 @@
         </CollectionView>
 
         <Button Grid.Row="1" Text="Add New.." WidthRequest="380" x:DataType="viewModel:CustomersViewModel"
-                BackgroundColor="{StaticResource Primary}" TextColor="{StaticResource white}"  Command="{Binding NagivationToAddCommand}" Margin="0,5,0,0"/>
+                Command="{Binding NagivationToAddCommand}" TextColor="{StaticResource white}" BackgroundColor="{StaticResource Primary}" />
 
     </Grid>
 

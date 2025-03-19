@@ -6,8 +6,7 @@ namespace OrderManagementSystem.Service;
 
 public class ValidationService
 {
-    public  void CustomerValidationRules(ValidatableObject<string> name, ValidatableObject<string> lastName, ValidatableObject<string> mobile,
-                                         ValidatableObject<string> city, ValidatableObject<string> address, ValidatableObject<string> email)
+    public  void CustomerValidationRules(ValidatableObject<string> name, ValidatableObject<string> lastName, ValidatableObject<string> mobile, ValidatableObject<string> email)
     {
         // Name validations
         name.Validations.Add(new RequiredRule<string> { ValidationMessage = "Name is required." });
@@ -23,14 +22,14 @@ public class ValidationService
         mobile.Validations.Add(new RequiredRule<string> { ValidationMessage = "Mobile is required." });
         mobile.Validations.Add(new RegexRule(@"^\d{10}$", "Mobile must be 10 digits."));
 
-        // City validations
-        city.Validations.Add(new RequiredRule<string> { ValidationMessage = "City is required." });
-        city.Validations.Add(new RegexRule(@"^[a-zA-ZΑ-Ωα-ω\s]+$", "City must contain only letters and spaces."));
-        city.Validations.Add(new RegexRule(@"^[a-zA-ZΑ-Ωα-ω\s]{3,50}$", "City must be between 3 and 50 characters long."));
+        //// City validations
+        //city.Validations.Add(new RequiredRule<string> { ValidationMessage = "City is required." });
+        //city.Validations.Add(new RegexRule(@"^[a-zA-ZΑ-Ωα-ω\s]+$", "City must contain only letters and spaces."));
+        //city.Validations.Add(new RegexRule(@"^[a-zA-ZΑ-Ωα-ω\s]{3,50}$", "City must be between 3 and 50 characters long."));
 
-        // Address validations
-        address.Validations.Add(new RequiredRule<string> { ValidationMessage = "Address is required." });
-        address.Validations.Add(new RegexRule(@"^[a-zA-ZΑ-Ωα-ω0-9\s,./-]+$", "Address must contain only letters, numbers, spaces, and allowed special characters (`, . / -`)."));
+        //// Address validations
+        //address.Validations.Add(new RequiredRule<string> { ValidationMessage = "Address is required." });
+        //address.Validations.Add(new RegexRule(@"^[a-zA-ZΑ-Ωα-ω0-9\s,./-]+$", "Address must contain only letters, numbers, spaces, and allowed special characters (`, . / -`)."));
 
         // Email validations (optional)
         email.Validations.Add(new OptionalEmailRule { ValidationMessage = "Invalid email format." });
