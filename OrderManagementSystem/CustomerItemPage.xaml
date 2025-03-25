@@ -1,39 +1,42 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="OrderManagementSystem.CustomerItemPage"
-             xmlns:model="clr-namespace:OrderManagementSystem.Interfaces"
+             x:Class="OrderManagementSystem.CustomerItemPage"           
              xmlns:viewModel="clr-namespace:OrderManagementSystem.ViewModel"
+             x:DataType="viewModel:CustomerItemViewModel"
              Title="CustomerItemPage">
 
+    <!--xmlns:model="clr-namespace:OrderManagementSystem.Interfaces"-->
+
     <Grid RowDefinitions="*,Auto">
+        
+        <ScrollView>
+            <VerticalStackLayout Padding="20" Spacing="15" VerticalOptions="FillAndExpand">
 
-        <HorizontalStackLayout Grid.Row="0" HorizontalOptions="Center" Spacing="5" >
-            <Grid ColumnDefinitions="Auto,*,Auto" VerticalOptions="Start" ColumnSpacing="20" >
+                <HorizontalStackLayout Grid.Row="0" HorizontalOptions="Center" Spacing="5">
 
-                <Label Text="Item type: " Margin="0,11,0,0" FontSize="17" Grid.Column="0" />
+                    <Image Source="{Binding ItemImageName}" WidthRequest="40" HeightRequest="40" Grid.Column="1"/>
 
-                <Picker Title="Select an Item"  SelectedIndex="0"  x:Name="CustomerItemsTypesPicker"  HorizontalTextAlignment="Center"
-                        VerticalOptions="Start" x:DataType="viewModel:CustomerItemViewModel" ItemsSource="{Binding CustomerItemsTypes}" FontSize="19" Grid.Column="1"/>
+                    <Picker x:Name="CustomerItemsTypesPicker" Title ="Select an Item" 
+                            HorizontalTextAlignment="Center"  VerticalOptions="Start" FontSize="15" Grid.Column="1"
+                     ItemsSource="{Binding CustomerItemsTypes}" SelectedItem="{Binding CustomerItemType, Mode=TwoWay}"/>
 
-                <Image Source="{Binding ItemImageName}" WidthRequest="35" 
-                       HeightRequest="40" Grid.Column="2" x:DataType="viewModel:CustomerItemViewModel" />
+                </HorizontalStackLayout>
 
-            </Grid>
-        </HorizontalStackLayout>
 
-        <VerticalStackLayout VerticalOptions="Start" Spacing="5" Padding="0,50,0,0">
-            <ScrollView  Grid.Row="1" Margin="10" x:Name="ItemFieldsScrollView">
-                <!-- Contents are created dynamically from ViewModel Class (CustomerItemViewModel) -->
-            </ScrollView>
-        </VerticalStackLayout>
+                <VerticalStackLayout VerticalOptions="Start" Spacing="5" Padding="0,50,0,0">
+                    <ScrollView  Grid.Row="1" Margin="1" x:Name="ItemFieldsScrollView">
+                        <!-- Contents are created dynamically from ViewModel Class (CustomerItemViewModel) -->
+                    </ScrollView>
+                </VerticalStackLayout>
 
-        <!--Save Button at the bottom -->
+
+            </VerticalStackLayout>
+        </ScrollView>
+
         <Button Grid.Row="2" Text="Save" WidthRequest="380"  TextColor="{StaticResource White}" 
-              x:DataType="viewModel:CustomerItemViewModel" Command="{Binding SaveItemCommand}" BackgroundColor="{StaticResource Primary}" />
+          x:DataType="viewModel:CustomerItemViewModel" Command="{Binding SaveItemCommand}" BackgroundColor="{StaticResource Primary}" />
 
     </Grid>
-
-
-
+    
 </ContentPage>

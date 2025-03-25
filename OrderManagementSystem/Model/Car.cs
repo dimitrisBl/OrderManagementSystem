@@ -63,12 +63,12 @@ public class Car : ICustomerItem
     public string Image
     { get => "car.png"; }
 
-    public async Task Add() => 
-        await DatabaseInitializer.CarsService.AddItem(this);
-    public async Task Remove() => 
-        await DatabaseInitializer.CarsService.RemoveItem(this);
-    public async Task Update() => 
-        await DatabaseInitializer.CarsService.UpdateItem(this);
+    public async Task Add() =>
+        await LocalDbService.CarsService.AddItem(this);
+    public async Task Remove() =>
+        await LocalDbService.CarsService.RemoveItem(this);
+    public async Task Update() =>
+        await LocalDbService.CarsService.UpdateItem(this);
 
 }
 

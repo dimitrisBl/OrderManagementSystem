@@ -8,7 +8,6 @@ using CommunityToolkit.Mvvm.ComponentModel;
 
 using OrderManagementSystem.Model;
 using OrderManagementSystem.Service;
-using OrderManagementSystem.Interfaces;
 using OrderManagementSystem.Validation;
 
 
@@ -50,7 +49,7 @@ public partial class EmployeesViewModel : ObservableObject, IQueryAttributable
 
     public async Task LoadEmployees(){
         Employees = new ObservableCollection<Employee>
-        (await DatabaseInitializer.EmployeesService.GetAll());
+        (await LocalDbService.EmployeesService.GetAll());
     }
 
     public void ApplyQueryAttributes(IDictionary<string, object> query)  {
@@ -100,10 +99,10 @@ public partial class EmployeesViewModel : ObservableObject, IQueryAttributable
         employee.SalaryMethod = salaryMethod;
 
         if (employeeIsEditing){
-            await DatabaseInitializer.EmployeesService.UpdateItem(employee);
+            await LocalDbService.EmployeesService.UpdateItem(employee);
         }
         else{
-            await DatabaseInitializer.EmployeesService.AddItem(employee);
+            await LocalDbService.EmployeesService.AddItem(employee);
         }
 
         await Shell.Current.GoToAsync("..");
@@ -113,7 +112,7 @@ public partial class EmployeesViewModel : ObservableObject, IQueryAttributable
     [RelayCommand]
     public async Task DeleteEmployee(Employee employee){
         if (employee == null) return;
-        await DatabaseInitializer.EmployeesService.RemoveItem(employee);
+        await LocalDbService.EmployeesService.RemoveItem(employee);
         Employees.Remove(employee);
     }
 

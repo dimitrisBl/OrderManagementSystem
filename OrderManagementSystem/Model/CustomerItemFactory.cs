@@ -24,6 +24,10 @@ public static class CustomerItemFactory
     public static List<CustomerItemType> GetTypesOfItems() => 
         Enum.GetValues(typeof(CustomerItemType)).OfType<CustomerItemType>().ToList();
 
+    public static List<string> GetItemTypesNames() =>
+                Enum.GetNames(typeof(CustomerItemType)).ToList();
+   
+
 }
 
 

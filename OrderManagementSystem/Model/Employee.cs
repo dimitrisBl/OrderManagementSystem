@@ -83,11 +83,11 @@ public class Employee : IPerson
         EmployeeSalaryMethod.GetSalaryMethodByName(SalaryMethod);
 
     public async Task Add() =>
-     await DatabaseInitializer.EmployeesService.AddItem(this);
+     await LocalDbService.EmployeesService.AddItem(this);
     public async Task Remove() =>
-        await DatabaseInitializer.EmployeesService.RemoveItem(this);
+        await LocalDbService.EmployeesService.RemoveItem(this);
     public async Task Update() =>
-        await DatabaseInitializer.EmployeesService.UpdateItem(this);
+        await LocalDbService.EmployeesService.UpdateItem(this);
 }
 
 

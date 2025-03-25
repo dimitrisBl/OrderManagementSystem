@@ -24,9 +24,11 @@ public partial class CustomerItemViewModel : ObservableObject, IQueryAttributabl
 
     [AllowNull] 
     private ICustomerItem customerItem;
+  
+    private List<string> customerItemsTypes;
 
     [AllowNull]
-    private List<string> customerItemsTypes;
+    private string customerItemType;
 
     [AllowNull]
     private string itemImageName;
@@ -34,7 +36,9 @@ public partial class CustomerItemViewModel : ObservableObject, IQueryAttributabl
     [AllowNull]
     private ScrollView itemFieldsScrollView;
 
-    public CustomerItemViewModel(){}
+    public CustomerItemViewModel() {
+        customerItemsTypes = CustomerItemFactory.GetItemTypesNames();
+    }
 
     /// <summary>
     /// Overridden from IQueryAttributable.
@@ -59,9 +63,9 @@ public partial class CustomerItemViewModel : ObservableObject, IQueryAttributabl
     public async Task SaveItem()
     {
         if (ItemIsEditing)
-            await DatabaseInitializer.UpdateItem(customerItem); // Update Item
+            await customerItem.Update(); // Update Item
         else
-            await DatabaseInitializer.AddItem(customerItem); // Add Item to Db
+            await customerItem.Add(); // Add Item to Db
 
         // Return to the previous page
         await Shell.Current.GoToAsync("..");
@@ -69,31 +73,26 @@ public partial class CustomerItemViewModel : ObservableObject, IQueryAttributabl
 
     public void Initialize(Picker picker, ScrollView scrollView)
     {
+        if (picker.SelectedIndex==-1)
+                picker.SelectedIndex = 0;
+
         itemFieldsScrollView = scrollView;
         InitSelectItemTypePicker(picker);
     }
 
     private void InitSelectItemTypePicker(Picker picker)
     {
-        customerItemsTypes = new List<string>();
-
-        CustomerItemFactory.GetTypesOfItems().ForEach
-        (type => customerItemsTypes.Add(type.ToString()));
-
-        picker.SelectedIndexChanged +=  Picker_OnSelectedIndexChanged;
-
-        picker.ItemsSource = customerItemsTypes;
-
-        int selectedIndex = 0;
+        picker.SelectedIndexChanged -= Picker_OnSelectedIndexChanged;
 
         if (itemIsEditing){
             picker.IsEnabled = false; //Disable Item Type Picker
-            selectedIndex = customerItemsTypes.FindIndex //Set Item Type
+            picker.SelectedIndex = customerItemsTypes.FindIndex //Set Item Type
             (x => x.Equals(customerItem.GetType().Name.ToUpper()));
         }
 
-        // Calls the Picker_OnSelectedIndexChanged (Trigger)
-        picker.SelectedIndex = selectedIndex; 
+        Picker_OnSelectedIndexChanged(picker, new EventArgs());
+        
+       picker.SelectedIndexChanged += Picker_OnSelectedIndexChanged;
     }
 
     private void Picker_OnSelectedIndexChanged(object? sender, EventArgs e)
@@ -101,7 +100,7 @@ public partial class CustomerItemViewModel : ObservableObject, IQueryAttributabl
         Picker picker = (Picker)sender;
         
         CustomerItemType type = CustomerItemFactory
-             .GetTypesOfItems().ElementAt((picker).SelectedIndex);
+             .GetTypesOfItems().ElementAt(picker.SelectedIndex);
 
         if (!itemIsEditing) // Instantiate a New ICustomerItem Object
             customerItem = CustomerItemFactory.GetCustomerItem(type, CustomerID);
@@ -180,6 +179,11 @@ public partial class CustomerItemViewModel : ObservableObject, IQueryAttributabl
     public string ItemImageName // Bindable Property (UI)
     { get => itemImageName; set => SetProperty(ref itemImageName, value); }
 
-    public List<string> CustomerItemsTypes // Bindable Property (UI)
-    { get => customerItemsTypes; set => SetProperty(ref customerItemsTypes, value); }
+    //public List<string> CustomerItemsTypes // Bindable Property (UI)
+    //{ get => customerItemsTypes; set => SetProperty(ref customerItemsTypes, value); }
+
+    public string CustomerItemType
+    { get => customerItemType; set => SetProperty(ref customerItemType, value); }
+
+    public List<string> CustomerItemsTypes => customerItemsTypes;
 }

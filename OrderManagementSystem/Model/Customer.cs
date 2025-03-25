@@ -69,9 +69,9 @@ public class Customer : IPerson
     public string SyncStatus { get; set; } = "Pending";  // Possible values: "Pending", "Synced"
 
     public async Task Add() =>
-        await DatabaseInitializer.CustomersService.AddItem(this);
+        await LocalDbService.CustomersService.AddItem(this);
     public async Task Remove() =>
-        await DatabaseInitializer.CustomersService.RemoveItem(this);
+        await LocalDbService.CustomersService.RemoveItem(this);
     public async Task Update() =>
-        await DatabaseInitializer.CustomersService.UpdateItem(this);
+        await LocalDbService.CustomersService.UpdateItem(this);
 }

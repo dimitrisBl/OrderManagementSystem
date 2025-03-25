@@ -22,7 +22,7 @@ namespace OrderManagementSystem
         protected override async void OnStart()
         {
             base.OnStart();
-            await DatabaseInitializer.InitializeLocalDatabase();
+            await LocalDbService.InitializeLocalDatabase();
         }
     }
 }

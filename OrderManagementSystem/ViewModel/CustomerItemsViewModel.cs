@@ -20,10 +20,10 @@ public partial class CustomerItemsViewModel : ObservableObject
 
     public CustomerItemsViewModel(){}
 
-    public async Task LoadCustomerItems()
-    {
+
+    public async Task LoadCustomerItems() {
         CustomerItems = new ObservableCollection<ICustomerItem>
-        (await DatabaseInitializer.GetCustomerItems(Customer.Id));
+        (await LocalDbService.GetCustomerItems(Customer.Id));
     }
 
 

@@ -7,7 +7,8 @@ using System.Collections.ObjectModel;
 using System.Diagnostics;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using OrderManagementSystem.Interfaces;
+
+
 using OrderManagementSystem.Model;
 using OrderManagementSystem.Service;
 using OrderManagementSystem.Validation;
@@ -40,7 +41,7 @@ public partial class CustomersViewModel : ObservableObject
 
     public async Task LoadCustomersAsync()  {
         Customers = new ObservableCollection<Customer>
-        (await DatabaseInitializer.CustomersService.GetAll()); 
+        (await LocalDbService.CustomersService.GetAll()); 
     }
 
 
@@ -64,7 +65,7 @@ public partial class CustomersViewModel : ObservableObject
             SelectedCustomer.Email = Email.Value;
             SelectedCustomer.Remarks = Remarks;
             customer = SelectedCustomer;
-            await DatabaseInitializer.UpdatePerson(customer);
+            await customer.Update(); //await LocalDbService.UpdatePerson(customer);
         }
         else
         {
@@ -73,7 +74,7 @@ public partial class CustomersViewModel : ObservableObject
             customer.Mobile = Mobile.Value;  customer.Email = Email.Value;
             customer.Remarks = Remarks; customer.SyncStatus = "Pending";
             // Add New Customer
-            await DatabaseInitializer.AddPerson(customer);
+            await customer.Add(); //await LocalDbService.AddPerson(customer);
         }
 
         await Shell.Current.GoToAsync("..");
@@ -111,7 +112,7 @@ public partial class CustomersViewModel : ObservableObject
             if (success)
             {
                 customer.SyncStatus = "Synced";
-                await DatabaseInitializer.UpdatePerson(customer);
+                await customer.Update(); //await LocalDbService.UpdatePerson(customer);
             }
         }
         catch (Exception ex)
@@ -124,7 +125,7 @@ public partial class CustomersViewModel : ObservableObject
     public async Task DeleteCustomer(Customer customer)
     {
         if (customer == null) return;
-        await DatabaseInitializer.RemovePerson(customer);
+        await customer.Remove(); //await LocalDbService.RemovePerson(customer);
         await syncService.SyncSingleEntityAsync(customer, "DELETE", customer.Id);
         Customers.Remove(customer);
     }
@@ -146,7 +147,7 @@ public partial class CustomersViewModel : ObservableObject
     [RelayCommand]
     public async Task NavigationToCustomerItems(Customer customer)
     {
-        customer = await DatabaseInitializer.GetCustomer(customer.Id);
+        customer = await LocalDbService.GetCustomer(customer.Id);
         await Shell.Current.GoToAsync(nameof(CustomerItemsPage),
         new Dictionary<string, object>{ { "Customer", customer } });
     }

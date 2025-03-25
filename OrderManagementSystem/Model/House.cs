@@ -82,10 +82,10 @@ public class House : ICustomerItem
     public string Image 
     { get => "house.png"; }
 
-    public async Task Add() => 
-        await DatabaseInitializer.HousesService.AddItem(this);
-    public async Task Remove() => 
-        await DatabaseInitializer.HousesService.RemoveItem(this);
-    public async Task Update() => 
-        await DatabaseInitializer.HousesService.UpdateItem(this);
+    public async Task Add() =>
+        await LocalDbService.HousesService.AddItem(this);
+    public async Task Remove() =>
+        await LocalDbService.HousesService.RemoveItem(this);
+    public async Task Update() =>
+        await LocalDbService.HousesService.UpdateItem(this);
 }

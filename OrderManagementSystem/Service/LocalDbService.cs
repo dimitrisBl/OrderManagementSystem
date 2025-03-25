@@ -1,76 +1,78 @@
 ﻿namespace OrderManagementSystem.Service;
 
 using SQLite;
-
 using System.Diagnostics;
+
+using OrderManagementSystem.Model;
+using System.Diagnostics.CodeAnalysis;
 using OrderManagementSystem.Interfaces;
+using OrderManagementSystem.Database;
 
-public class LocalDbService<T> : ILocalDbService where T : class, IEntity, new()
+public class LocalDbService
 {
-    private readonly SQLiteAsyncConnection _connection;
+    // Local DB Name
+    private const string DB_NAME = "order_management_app_local_db.db3";
 
-    public LocalDbService()
-    {
-        _connection = DatabaseInitializer.Connection;
-    }
+    [AllowNull]
+    private static SQLiteAsyncConnection _connection;
 
-    public async Task<List<T>> GetAll()
-    {
-        return await _connection.Table<T>().ToListAsync();
-    }
+    private static readonly LocalDbRepository<Car> _carsService = new();
+    private static readonly LocalDbRepository<House> _housesService = new();
+    private static readonly LocalDbRepository<Customer> _customersService = new();
+    private static readonly LocalDbRepository<Employee> _employeesService = new();
 
-    public async Task<T> GetById(int id)
+    public  static  SQLiteAsyncConnection Connection
     {
-        return await _connection.FindAsync<T>(id);
-    }
-
-    public async Task AddItem(T item)
-    {
-        try
+        get
         {
-            await _connection.InsertAsync(item);
-        }catch(Exception ex)
-        {
-            Debug.Print(ex.Message);
+            if (_connection == null)
+            {
+                var dbPath = Path.Combine(FileSystem.AppDataDirectory, DB_NAME);
+                _connection = new SQLiteAsyncConnection(dbPath);
+            }
+            return _connection;
         }
     }
 
-    public async Task RemoveItem(T item)
+    public static async Task InitializeLocalDatabase() 
     {
         try
         {
-            await _connection.DeleteAsync(item);
+            await Connection.CreateTableAsync<Car>();
+            await Connection.CreateTableAsync<House>();
+            await Connection.CreateTableAsync<Customer>();
+            await Connection.CreateTableAsync<Employee>();
         }
         catch (Exception ex)
         {
-            Debug.Print($"Error removing item: {ex.Message}");
+            Debug.Print($"Error initializing database: {ex.Message}");
         }
     }
-    public async Task UpdateItem(T item)
-    {
-        try
-        {
-            await _connection.UpdateAsync(item);
-        }
-        catch (Exception ex)
-        {
-            Debug.Print($"Error updating item: {ex.Message}");
-        }
-    }
-    public async Task<List<T>> GetFiltered(string whereStatement)
-    {
-        var tableAttribute = Attribute.GetCustomAttribute(typeof(T), typeof(TableAttribute)) as TableAttribute;
-        string tableName = tableAttribute?.Name ?? typeof(T).Name.ToUpperInvariant(); // Default to class name if attribute is missing
 
-        string query = $"SELECT * FROM {tableName} WHERE {whereStatement}";
-        try
-        {
-            return await _connection.QueryAsync<T>(query);
-        }catch(Exception ex)
-        {
-            Debug.Print("Error on GetFitlered: " + ex.Message);
-            return new List<T>();
-        }
+    public static LocalDbRepository<Car> CarsService => _carsService;
+    public static LocalDbRepository<House> HousesService => _housesService;
+    public static LocalDbRepository<Customer> CustomersService => _customersService;
+    public static LocalDbRepository<Employee> EmployeesService => _employeesService;
 
+    public static async Task<Customer> GetCustomer(int customerID)  
+        => await CustomersService.GetById(customerID);
+
+    public static async Task<List<ICustomerItem>> GetCustomerItems(int customerID)
+    {
+        // GET Customer ITEMS
+        List<Car> cars = await CarsService.GetFiltered($"CUSTOMER_ID = '{customerID}'");
+        List<House> houses = await HousesService.GetFiltered($"CUSTOMER_ID = '{customerID}'");
+
+        List<ICustomerItem> allItems = new List<ICustomerItem>();
+
+        if (cars != null)
+            allItems.AddRange(cars);
+
+        if (houses != null)
+            allItems.AddRange(houses);
+
+        return allItems;
     }
+
+
 }
